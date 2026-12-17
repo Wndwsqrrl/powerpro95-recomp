@@ -6,4 +6,5 @@ toolchain/
 __pycache__/
 *.bin
 *.cue
+*.iso
 *.7z
