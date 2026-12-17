@@ -1,0 +1,9 @@
+[title]
+name = "Jikkyou Powerful Pro Yakyuu '95"
+executable = "PowerPro95"
+
+[build]
+# Use the bundled open-source BIOS only; no retail BIOS dump is needed.
+bios_stems = ["OpenBIOS"]
+# Link the natively compiled POWERFUL.EXE (aot/overlays.json static_output).
+static_overlays = true

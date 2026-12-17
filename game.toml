@@ -1,0 +1,57 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1)"
+id = "SLPS-00016"
+players = 2
+exe = "disc/PSX.EXE"
+disc = "disc/Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1).cue"
+load_address = "0x80010000"
+entry_pc = "0x80011B94"
+text_size = "0x0002F000"
+stack_base = "0x00040008"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1).bin"
+cue_name = "Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1).cue"
+boot_exe = "PSX.EXE"
+known_sizes = [146409648]
+known_md5 = [
+  "5ccb0070440fc50c618b26c3c53cd3b5",
+]
+known_sha1 = [
+  "6e6d26fb587c79a70867f67e3454009545f7d1c0",
+]
+known_crc32 = [
+  "ecb23815",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "build/generated/game"
+strict = true
+
+[runtime]
+window_title = "Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1) Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+# POWERFUL.EXE (the game) loads over PSX.EXE (the intro) at 0x80010000, so
+# code in the boot program's range must be eligible for native overlays.
+overlay_region_floor = "0x10000"
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "10a543cb593e590fbeac6b7786a85b4ad76a724e15e13938b33d74949a41967f"

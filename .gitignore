@@ -1,0 +1,9 @@
+build/
+disc/
+saves/
+*.mcr
+toolchain/
+__pycache__/
+*.bin
+*.cue
+*.7z
