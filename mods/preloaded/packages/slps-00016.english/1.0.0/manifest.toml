@@ -18,3 +18,39 @@ default_enabled = true
 [[plugin]]
 feature = "text"
 id = "slps-00016.english"
+
+[[feature]]
+id = "graphics"
+name = "English Graphics"
+description = "Replaces Japanese text baked into textures (stadium and team panels) with English artwork. Displayed with the OpenGL renderer; other renderers keep the original artwork."
+group = "Translation"
+default_enabled = true
+
+[[resource]]
+feature = "graphics"
+id = "pack"
+label = "English texture pack"
+description = "The English texture pack shipped with this package. Select another folder only to test edited artwork."
+format = "directory"
+required = true
+default = "textures"
+
+[[option]]
+feature = "graphics"
+id = "replacements"
+label = "Load replacements"
+description = "Display the English artwork."
+type = "boolean"
+default = "true"
+
+[[option]]
+feature = "graphics"
+id = "dump"
+label = "Dump textures"
+description = "Collect original textures while playing, for making new English artwork."
+type = "boolean"
+default = "false"
+
+[[plugin]]
+feature = "graphics"
+id = "psx.hd-textures"
