@@ -11,7 +11,7 @@ game_id = "SLPS-00016"
 [[feature]]
 id = "text"
 name = "English Text"
-description = "Shows menu, team, stat and memory card text in English with a half-width font. Turn off for the original Japanese."
+description = "Shows menu, team, stat and memory card text and player names in English. Turn off for the original Japanese."
 group = "Translation"
 default_enabled = true
 

@@ -1,0 +1,235 @@
+/*
+ * English player names for Jikkyou Powerful Pro Yakyuu '95.
+ *
+ * Player names are not text: each player record (28 bytes) holds three glyph
+ * codes at +0x16 (0xFFFF = blank cell) into a 4bpp sheet of 16x16 cells the
+ * game uploads to VRAM x=896.. (code c sits at x 0x380 + (c&7)*4 halfwords,
+ * y (c&~7)*2, wrapping by 32 halfwords for every 256 rows). One function
+ * draws every name, in lineups and in the match HUD:
+ *
+ *   0x80078DC0  name drawer (obj, x, y, team, player). team 0/1 are the two
+ *               match sides, rosters at [0x800E92F4 + team*4]; other teams
+ *               at [[0x800B3DA0 + team*4]]. It reads the three codes and
+ *               stores each cell's texture position in a sprite object, which
+ *               keeps drawing until the next call for that object.
+ *
+ * The override looks the record's three codes up in the generated table
+ * (translations/pp95_players_en.toml). For a known name it makes sure the
+ * name's pre-rendered English cells are in an atlas slot of the sheet, points
+ * the record at that slot's codes, runs the original drawer, and puts the
+ * original codes back, so roster RAM never stays changed. Unknown names are
+ * drawn by the original unchanged.
+ *
+ * The atlas reuses the sheet's own cells (codes 0..ATLAS_SLOTS*3-1), so the
+ * cells keep the sheet's CLUT: index 1 face, index 2 outline. When the game
+ * uploads the sheet again (LoadImage into its rectangle) the resident English
+ * cells are written back before the next name is drawn. All of this is armed
+ * only while the package feature "English Text" is enabled.
+ */
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+#include "cpu_state.h"
+#include "func_override.h"
+#include "mod_plugins.h"
+
+#define PP95_PLUGIN_ID "slps-00016.english"
+
+/* Game addresses (POWERFUL.EXE). */
+#define NAME_DRAW        0x80078DC0u
+#define MATCH_ROSTERS    0x800E92F4u
+#define TEAM_ROSTERS     0x800B3DA0u
+#define LOAD_IMAGE       0x800854A0u
+#define DRAW_SYNC        0x800853DCu
+
+#define RECORD_SIZE      28u
+#define RECORD_CODES     0x16u
+#define SHEET_X          896u     /* halfwords */
+#define SHEET_W          96u      /* three 32-halfword columns of cells */
+#define SHEET_H          256u
+#define ATLAS_SLOTS      106u     /* 318 cells of the sheet's 320 */
+#define CELL_BYTES       128u     /* 16x16 4bpp */
+
+typedef struct {
+    uint16_t c0, c1, c2;
+    uint16_t name;
+} PP95NameKey;
+
+#include "pp95_names_table.inc"
+
+typedef struct {
+    int32_t  name;     /* -1 when free */
+    uint32_t used;     /* last-use tick, for eviction */
+} Slot;
+
+static Slot     s_slot[ATLAS_SLOTS];
+static int16_t  s_slot_of[PP95_NAME_COUNT];   /* -1 when not resident */
+static uint32_t s_tick;
+static int      s_sheet_reloaded;             /* game uploaded the sheet */
+static int      s_ready;
+static uint64_t s_hits, s_misses, s_uploads, s_reloads;
+
+static void reset_atlas(void)
+{
+    for (unsigned i = 0; i < ATLAS_SLOTS; ++i) { s_slot[i].name = -1; s_slot[i].used = 0; }
+    for (unsigned i = 0; i < PP95_NAME_COUNT; ++i) s_slot_of[i] = -1;
+    s_tick = 0;
+    s_sheet_reloaded = 0;
+    s_ready = 1;
+}
+
+static int find_name(uint16_t c0, uint16_t c1, uint16_t c2)
+{
+    int lo = 0, hi = PP95_KEY_COUNT - 1;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        const PP95NameKey* k = &k_name_keys[mid];
+        int cmp = k->c0 != c0 ? (k->c0 < c0 ? -1 : 1)
+                : k->c1 != c1 ? (k->c1 < c1 ? -1 : 1)
+                : k->c2 != c2 ? (k->c2 < c2 ? -1 : 1) : 0;
+        if (cmp == 0) return k->name;
+        if (cmp < 0) lo = mid + 1; else hi = mid - 1;
+    }
+    return -1;
+}
+
+/* VRAM position (halfwords) of a glyph code's cell, as the drawer computes it. */
+static void cell_pos(uint32_t code, uint32_t* x, uint32_t* y)
+{
+    *x = SHEET_X + (code & 7u) * 4u;
+    *y = (code & ~7u) * 2u;
+    while (*y >= SHEET_H) { *y -= SHEET_H; *x += 32u; }
+}
+
+/* Call a no-argument game function, keeping every register as it was so the
+ * drawer still gets its own arguments afterwards. */
+static void guest_call0(CPUState* cpu, uint32_t target)
+{
+    uint32_t saved[32];
+    memcpy(saved, cpu->gpr, sizeof saved);
+    cpu->gpr[29] = (saved[29] - 0x200u) & ~7u;
+    cpu->gpr[4] = 0;
+    func_override_guest_call(cpu, target, saved[31]);
+    memcpy(cpu->gpr, saved, sizeof saved);
+}
+
+/* Write a name's three cells into atlas slot `slot`. The staging buffer is
+ * guest stack below the caller's frame; nothing runs between filling it and
+ * the synchronous upload. */
+static void upload_slot(CPUState* cpu, unsigned slot)
+{
+    const uint8_t* cells = k_name_cells[s_slot[slot].name];
+    const uint32_t buf = ((cpu->gpr[29] - 0x400u) & ~7u) - CELL_BYTES;
+    for (unsigned c = 0; c < 3; ++c) {
+        for (uint32_t i = 0; i < CELL_BYTES; i += 4) {
+            const uint8_t* p = cells + c * CELL_BYTES + i;
+            psx_mod_write_word(buf + i, (uint32_t)p[0] | ((uint32_t)p[1] << 8) |
+                                        ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24));
+        }
+        uint32_t x, y;
+        cell_pos(slot * 3u + c, &x, &y);
+        psx_mod_psyq_load_image(x, y, 4, 16, buf);
+    }
+    s_uploads++;
+}
+
+static unsigned claim_slot(CPUState* cpu, int name, int* synced)
+{
+    unsigned best = 0;
+    for (unsigned i = 0; i < ATLAS_SLOTS; ++i) {
+        if (s_slot[i].name < 0) { best = i; break; }
+        if (s_slot[i].used < s_slot[best].used) best = i;
+    }
+    if (s_slot[best].name >= 0) s_slot_of[s_slot[best].name] = -1;
+    s_slot[best].name = name;
+    s_slot_of[name] = (int16_t)best;
+    if (!*synced) { guest_call0(cpu, DRAW_SYNC); *synced = 1; }
+    upload_slot(cpu, best);
+    return best;
+}
+
+/* ---- 0x80078DC0 name drawer ---------------------------------------------- */
+static int name_draw(CPUState* cpu)
+{
+    if (!s_ready) reset_atlas();
+    uint32_t team = cpu->gpr[7] & 0xFFFFu;
+    if (team >= 14) team %= 14;
+    uint32_t player = psx_mod_read_half(cpu->gpr[29] + 0x10u);
+    if (player >= 24) player %= 24;
+
+    uint32_t roster = team < 2 ? psx_mod_read_word(MATCH_ROSTERS + team * 4u)
+                               : psx_mod_read_word(psx_mod_read_word(TEAM_ROSTERS + team * 4u));
+    if ((roster & 0x1FFFFFu) == 0 || (roster >> 24) != 0x80u) return 0;
+    const uint32_t rec = roster + player * RECORD_SIZE + RECORD_CODES;
+    const uint16_t c0 = psx_mod_read_half(rec), c1 = psx_mod_read_half(rec + 2),
+                   c2 = psx_mod_read_half(rec + 4);
+    const int name = find_name(c0, c1, c2);
+    if (name < 0) { s_misses++; return 0; }
+
+    int synced = 0;
+    if (s_sheet_reloaded) {
+        /* The game's queued sheet upload must land before ours. */
+        guest_call0(cpu, DRAW_SYNC);
+        synced = 1;
+        for (unsigned i = 0; i < ATLAS_SLOTS; ++i)
+            if (s_slot[i].name >= 0) upload_slot(cpu, i);
+        s_sheet_reloaded = 0;
+        s_reloads++;
+    }
+    int slot = s_slot_of[name];
+    if (slot < 0) slot = (int)claim_slot(cpu, name, &synced);
+    s_slot[slot].used = ++s_tick;
+
+    const uint16_t base = (uint16_t)(slot * 3);
+    psx_mod_write_half(rec, base);
+    psx_mod_write_half(rec + 2, (uint16_t)(base + 1));
+    psx_mod_write_half(rec + 4, (uint16_t)(base + 2));
+    func_override_call_original(cpu);
+    psx_mod_write_half(rec, c0);
+    psx_mod_write_half(rec + 2, c1);
+    psx_mod_write_half(rec + 4, c2);
+    s_hits++;
+    return 1;
+}
+
+/* LoadImage(RECT*, data): note uploads that overwrite the glyph sheet. */
+static void load_image_entry(CPUState* cpu, uint32_t address)
+{
+    (void)address;
+    const uint32_t r = cpu->gpr[4];
+    const uint32_t x = psx_mod_read_half(r), y = psx_mod_read_half(r + 2);
+    const uint32_t w = psx_mod_read_half(r + 4), h = psx_mod_read_half(r + 6);
+    if (x < SHEET_X + SHEET_W && x + w > SHEET_X && y < SHEET_H && y + h > 0)
+        s_sheet_reloaded = 1;
+}
+
+static void on_reset(void) { s_ready = 0; }
+
+static int cmd_status(const char* args, char* reply, int cap)
+{
+    (void)args;
+    unsigned resident = 0;
+    for (unsigned i = 0; i < ATLAS_SLOTS; ++i) resident += s_slot[i].name >= 0;
+    snprintf(reply, (size_t)cap,
+             "{\"hits\":%llu,\"misses\":%llu,\"uploads\":%llu,\"reloads\":%llu,\"resident\":%u}",
+             (unsigned long long)s_hits, (unsigned long long)s_misses,
+             (unsigned long long)s_uploads, (unsigned long long)s_reloads, resident);
+    return 0;
+}
+
+/* Prologue of the drawer (addiu sp,-0x60; sw ra,0x5c(sp)). */
+static const uint32_t k_draw_guard[2] = { 0x27BDFFA0u, 0xAFBF005Cu };
+
+PSX_MOD_CONSTRUCTOR(pp95_register_english_names)
+{
+    (void)psx_mod_register_function_override(PP95_PLUGIN_ID ":names", NAME_DRAW,
+                                             name_draw, k_draw_guard, 2, FO_CREDIT_SELF);
+    (void)psx_mod_register_function_entry_plugin(PP95_PLUGIN_ID ":sheet", LOAD_IMAGE,
+                                                 load_image_entry);
+    /* Host atlas bookkeeping does not survive a reset or a restored state:
+     * start again, and the next names drawn rebuild it. */
+    (void)psx_mod_register_session_reset_plugin(PP95_PLUGIN_ID ":names-reset", on_reset);
+    (void)psx_mod_register_savestate_plugin(PP95_PLUGIN_ID ":names-state", on_reset);
+    (void)psx_mod_register_command("pp95_names", cmd_status);
+}

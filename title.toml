@@ -7,5 +7,6 @@ executable = "PowerPro95"
 bios_stems = ["OpenBIOS"]
 # Link the natively compiled POWERFUL.EXE (aot/overlays.json static_output).
 static_overlays = true
-# English text renderer overrides (translations/pp95_en.toml).
-hook_sources = ["src/pp95_text.c"]
+# English text renderer overrides (translations/pp95_en.toml) and player names
+# (translations/pp95_players_en.toml).
+hook_sources = ["src/pp95_text.c", "src/pp95_names.c"]

@@ -1,0 +1,2371 @@
+# English player names for SLPS-00016, compiled into src/pp95_names.c by
+# tools/gen_player_names.py. A name is matched by the three glyph codes
+# the game stores at +0x16 of the player record (0xFFFF = blank cell), so
+# the same codes must always have the same English name. Each name must fit
+# the 48-pixel name box; the generator rejects any that does not.
+
+# ---- team 0: Yomiuri Giants
+[[player]]
+team = 0
+slot = 0
+codes = [0x00A3, 0xFFFF, 0x00B4]
+jp = "槙原"
+en = "Makihara"
+
+[[player]]
+team = 0
+slot = 1
+codes = [0x0042, 0xFFFF, 0x008A]
+jp = "桑田"
+en = "Kuwata"
+
+[[player]]
+team = 0
+slot = 2
+codes = [0x005F, 0xFFFF, 0x00C7]
+jp = "斎藤"
+en = "Saito"
+
+[[player]]
+team = 0
+slot = 3
+codes = [0x00E0, 0x00E1, 0x00E2]
+jp = "ジョーンズ"
+en = "Jones"
+
+[[player]]
+team = 0
+slot = 4
+codes = [0x00B5, 0xFFFF, 0x00BC]
+jp = "橋本"
+en = "Hashimoto"
+
+[[player]]
+team = 0
+slot = 5
+codes = [0x003A, 0xFFFF, 0x008A]
+jp = "木田"
+en = "Kida"
+
+[[player]]
+team = 0
+slot = 6
+codes = [0x007F, 0xFFFF, 0x00BC]
+jp = "宮本"
+en = "Miyamoto"
+
+[[player]]
+team = 0
+slot = 7
+codes = [0x000C, 0xFFFF, 0x0049]
+jp = "石毛"
+en = "Ishige"
+
+[[player]]
+team = 0
+slot = 8
+codes = [0x0065, 0xFFFF, 0x008A]
+jp = "村田"
+en = "Murata"
+
+[[player]]
+team = 0
+slot = 9
+codes = [0x001F, 0x0044, 0x00BA]
+jp = "大久保"
+en = "Okubo"
+
+[[player]]
+team = 0
+slot = 10
+codes = [0x0029, 0xFFFF, 0x0088]
+jp = "川相"
+en = "Kawai"
+
+[[player]]
+team = 0
+slot = 11
+codes = [0x0059, 0xFFFF, 0x003A]
+jp = "元木"
+en = "Motoki"
+
+[[player]]
+team = 0
+slot = 12
+codes = [0x0020, 0xFFFF, 0x0060]
+jp = "岡崎"
+en = "Okazaki"
+
+[[player]]
+team = 0
+slot = 13
+codes = [0x006A, 0xFFFF, 0x0095]
+jp = "篠塚"
+en = "Shinozuka"
+
+[[player]]
+team = 0
+slot = 14
+codes = [0xFFFF, 0x00B4, 0xFFFF]
+jp = "原"
+en = "Hara"
+
+[[player]]
+team = 0
+slot = 15
+codes = [0x00C8, 0xFFFF, 0x001D]
+jp = "福王"
+en = "Fukuo"
+
+[[player]]
+team = 0
+slot = 16
+codes = [0x00A8, 0xFFFF, 0x006B]
+jp = "長嶋"
+en = "Nagashima"
+
+[[player]]
+team = 0
+slot = 17
+codes = [0x0026, 0xFFFF, 0x0056]
+jp = "落合"
+en = "Ochiai"
+
+[[player]]
+team = 0
+slot = 18
+codes = [0x0022, 0xFFFF, 0x002B]
+jp = "緒方"
+en = "Ogata"
+
+[[player]]
+team = 0
+slot = 19
+codes = [0x003B, 0xFFFF, 0x0065]
+jp = "吉村"
+en = "Yoshimura"
+
+[[player]]
+team = 0
+slot = 20
+codes = [0x00DD, 0x00DE, 0x00DF]
+jp = "グラッデン"
+en = "Gladden"
+
+[[player]]
+team = 0
+slot = 21
+codes = [0x00D2, 0x00D3, 0x00D4]
+jp = "コトー"
+en = "Cotto"
+
+[[player]]
+team = 0
+slot = 22
+codes = [0x00A0, 0xFFFF, 0x000D]
+jp = "松井"
+en = "Matsui"
+
+[[player]]
+team = 0
+slot = 23
+codes = [0x004A, 0xFFFF, 0x00A5]
+jp = "屋鋪"
+en = "Yashiki"
+
+# ---- team 1: Chunichi Dragons
+[[player]]
+team = 1
+slot = 0
+codes = [0x0053, 0xFFFF, 0x00BC]
+jp = "山本"
+en = "Yamamoto"
+
+[[player]]
+team = 1
+slot = 1
+codes = [0x0012, 0xFFFF, 0x00A9]
+jp = "今中"
+en = "Imanaka"
+
+[[player]]
+team = 1
+slot = 2
+codes = [0xFFFF, 0x002D, 0xFFFF]
+jp = "郭"
+en = "Kaku"
+
+[[player]]
+team = 1
+slot = 3
+codes = [0x0064, 0xFFFF, 0x00C7]
+jp = "佐藤"
+en = "Sato"
+
+[[player]]
+team = 1
+slot = 4
+codes = [0x0077, 0xFFFF, 0x0069]
+jp = "鹿島"
+en = "Kashima"
+
+[[player]]
+team = 1
+slot = 5
+codes = [0x0099, 0xFFFF, 0x008A]
+jp = "鶴田"
+en = "Tsuruta"
+
+[[player]]
+team = 1
+slot = 6
+codes = [0x0026, 0xFFFF, 0x0056]
+jp = "落合"
+en = "Ochiai"
+
+[[player]]
+team = 1
+slot = 7
+codes = [0x0068, 0xFFFF, 0x0069]
+jp = "小島"
+en = "Kojima"
+
+[[player]]
+team = 1
+slot = 8
+codes = [0x00A9, 0xFFFF, 0x0065]
+jp = "中村"
+en = "Nakamura"
+
+[[player]]
+team = 1
+slot = 9
+codes = [0x004D, 0xFFFF, 0x00B2]
+jp = "矢野"
+en = "Yano"
+
+[[player]]
+team = 1
+slot = 10
+codes = [0x008F, 0xFFFF, 0x008A]
+jp = "種田"
+en = "Taneda"
+
+[[player]]
+team = 1
+slot = 11
+codes = [0x0090, 0xFFFF, 0x00AD]
+jp = "立浪"
+en = "Tatsunami"
+
+[[player]]
+team = 1
+slot = 12
+codes = [0x0093, 0xFFFF, 0x00B4]
+jp = "前原"
+en = "Maehara"
+
+[[player]]
+team = 1
+slot = 13
+codes = [0x0076, 0xFFFF, 0x0065]
+jp = "仁村"
+en = "Nimura"
+
+[[player]]
+team = 1
+slot = 14
+codes = [0x001F, 0xFFFF, 0x00A1]
+jp = "大豊"
+en = "Taiho"
+
+[[player]]
+team = 1
+slot = 15
+codes = [0x005B, 0xFFFF, 0x00B2]
+jp = "神野"
+en = "Jinno"
+
+[[player]]
+team = 1
+slot = 16
+codes = [0x0036, 0xFFFF, 0x000D]
+jp = "酒井"
+en = "Sakai"
+
+[[player]]
+team = 1
+slot = 17
+codes = [0x00C5, 0xFFFF, 0x00B2]
+jp = "彦野"
+en = "Hikono"
+
+[[player]]
+team = 1
+slot = 18
+codes = [0x0053, 0xFFFF, 0x0060]
+jp = "山崎"
+en = "Yamasaki"
+
+[[player]]
+team = 1
+slot = 19
+codes = [0x0029, 0xFFFF, 0x0089]
+jp = "川又"
+en = "Kawamata"
+
+[[player]]
+team = 1
+slot = 20
+codes = [0x00F5, 0x00F6, 0x00F7]
+jp = "パウエル"
+en = "Powell"
+
+[[player]]
+team = 1
+slot = 21
+codes = [0x00E6, 0x00E7, 0x00E8]
+jp = "ジェームズ"
+en = "James"
+
+[[player]]
+team = 1
+slot = 22
+codes = [0x0085, 0xFFFF, 0x007D]
+jp = "清水"
+en = "Shimizu"
+
+[[player]]
+team = 1
+slot = 23
+codes = [0x00A0, 0xFFFF, 0x000D]
+jp = "松井"
+en = "Matsui"
+
+# ---- team 2: Yakult Swallows
+[[player]]
+team = 2
+slot = 0
+codes = [0x0020, 0xFFFF, 0x00B6]
+jp = "岡林"
+en = "Okabayashi"
+
+[[player]]
+team = 2
+slot = 1
+codes = [0x0029, 0xFFFF, 0x0060]
+jp = "川崎"
+en = "Kawasaki"
+
+[[player]]
+team = 2
+slot = 2
+codes = [0x00AF, 0xFFFF, 0x0065]
+jp = "西村"
+en = "Nishimura"
+
+[[player]]
+team = 2
+slot = 3
+codes = [0x0010, 0xFFFF, 0x00C4]
+jp = "伊東"
+en = "Ito"
+
+[[player]]
+team = 2
+slot = 4
+codes = [0x0053, 0xFFFF, 0x008A]
+jp = "山田"
+en = "Yamada"
+
+[[player]]
+team = 2
+slot = 5
+codes = [0x0001, 0xFFFF, 0x003A]
+jp = "荒木"
+en = "Araki"
+
+[[player]]
+team = 2
+slot = 6
+codes = [0x000C, 0xFFFF, 0x000D]
+jp = "石井"
+en = "Ishii"
+
+[[player]]
+team = 2
+slot = 7
+codes = [0x008E, 0xFFFF, 0x0096]
+jp = "高津"
+en = "Takatsu"
+
+[[player]]
+team = 2
+slot = 8
+codes = [0x00CC, 0xFFFF, 0x008A]
+jp = "古田"
+en = "Furuta"
+
+[[player]]
+team = 2
+slot = 9
+codes = [0x0104, 0x0105, 0x0106]
+jp = "ハウエル"
+en = "Howell"
+
+[[player]]
+team = 2
+slot = 10
+codes = [0x0011, 0xFFFF, 0x0053]
+jp = "池山"
+en = "Ikeyama"
+
+[[player]]
+team = 2
+slot = 11
+codes = [0x00FE, 0x00FF, 0x0100]
+jp = "クラーク"
+en = "Clark"
+
+[[player]]
+team = 2
+slot = 12
+codes = [0x004C, 0xFFFF, 0x0061]
+jp = "広沢"
+en = "Hirosawa"
+
+[[player]]
+team = 2
+slot = 13
+codes = [0x00B7, 0xFFFF, 0x008A]
+jp = "飯田"
+en = "Iida"
+
+[[player]]
+team = 2
+slot = 14
+codes = [0x00D5, 0xFFFF, 0x00D6]
+jp = "はた"
+en = "Hata"
+
+[[player]]
+team = 2
+slot = 15
+codes = [0xFFFF, 0x0074, 0xFFFF]
+jp = "城"
+en = "Jo"
+
+[[player]]
+team = 2
+slot = 16
+codes = [0x0070, 0xFFFF, 0x000D]
+jp = "新井"
+en = "Arai"
+
+[[player]]
+team = 2
+slot = 17
+codes = [0x0001, 0xFFFF, 0x000D]
+jp = "荒井"
+en = "Y.Arai"
+
+[[player]]
+team = 2
+slot = 18
+codes = [0x0097, 0xFFFF, 0x00B5]
+jp = "土橋"
+en = "Dobashi"
+
+[[player]]
+team = 2
+slot = 19
+codes = [0x0063, 0xFFFF, 0x000D]
+jp = "桜井"
+en = "Sakurai"
+
+[[player]]
+team = 2
+slot = 20
+codes = [0x001F, 0xFFFF, 0x00B2]
+jp = "大野"
+en = "Ono"
+
+[[player]]
+team = 2
+slot = 21
+codes = [0x00B2, 0xFFFF, 0x0043]
+jp = "野口"
+en = "Noguchi"
+
+[[player]]
+team = 2
+slot = 22
+codes = [0x004F, 0xFFFF, 0x008A]
+jp = "柳田"
+en = "Yanagida"
+
+[[player]]
+team = 2
+slot = 23
+codes = [0x003C, 0xFFFF, 0x0057]
+jp = "金森"
+en = "Kanamori"
+
+# ---- team 3: Yokohama BayStars
+[[player]]
+team = 3
+slot = 0
+codes = [0x005F, 0x00C7, 0x0035]
+jp = "斎藤隆"
+en = "T.Saito"
+
+[[player]]
+team = 3
+slot = 1
+codes = [0x0004, 0xFFFF, 0x00A2]
+jp = "有働"
+en = "Udo"
+
+[[player]]
+team = 3
+slot = 2
+codes = [0x00B2, 0xFFFF, 0x0065]
+jp = "野村"
+en = "Nomura"
+
+[[player]]
+team = 3
+slot = 3
+codes = [0x0068, 0x00C3, 0x0053]
+jp = "小桧山"
+en = "Kobiyama"
+
+[[player]]
+team = 3
+slot = 4
+codes = [0x0087, 0xFFFF, 0x008A]
+jp = "盛田"
+en = "Morita"
+
+[[player]]
+team = 3
+slot = 5
+codes = [0x008A, 0xFFFF, 0x00CA]
+jp = "田辺"
+en = "Tanabe"
+
+[[player]]
+team = 3
+slot = 6
+codes = [0x0069, 0xFFFF, 0x008A]
+jp = "島田"
+en = "Shimada"
+
+[[player]]
+team = 3
+slot = 7
+codes = [0x0064, 0x00B3, 0x003A]
+jp = "佐々木"
+en = "Sasaki"
+
+[[player]]
+team = 3
+slot = 8
+codes = [0x008B, 0xFFFF, 0x0078]
+jp = "谷繁"
+en = "Tanishige"
+
+[[player]]
+team = 3
+slot = 9
+codes = [0x0002, 0xFFFF, 0x0059]
+jp = "秋元"
+en = "Akimoto"
+
+[[player]]
+team = 3
+slot = 10
+codes = [0x004E, 0xFFFF, 0x008A]
+jp = "駒田"
+en = "Komada"
+
+[[player]]
+team = 3
+slot = 11
+codes = [0x00F2, 0x00F3, 0x00F4]
+jp = "ローズ"
+en = "Rose"
+
+[[player]]
+team = 3
+slot = 12
+codes = [0x000C, 0xFFFF, 0x000D]
+jp = "石井"
+en = "Ishii"
+
+[[player]]
+team = 3
+slot = 13
+codes = [0x001C, 0xFFFF, 0x0011]
+jp = "永池"
+en = "Nagaike"
+
+[[player]]
+team = 3
+slot = 14
+codes = [0x0079, 0xFFFF, 0x00C7]
+jp = "進藤"
+en = "Shindo"
+
+[[player]]
+team = 3
+slot = 15
+codes = [0xFFFF, 0x00B4, 0xFFFF]
+jp = "原"
+en = "Hara"
+
+[[player]]
+team = 3
+slot = 16
+codes = [0x008E, 0xFFFF, 0x00B5]
+jp = "高橋"
+en = "Takahashi"
+
+[[player]]
+team = 3
+slot = 17
+codes = [0x0051, 0xFFFF, 0x0052]
+jp = "波留"
+en = "Haru"
+
+[[player]]
+team = 3
+slot = 18
+codes = [0x00EF, 0x00F0, 0x00F1]
+jp = "ブラッグス"
+en = "Braggs"
+
+[[player]]
+team = 3
+slot = 19
+codes = [0x00BD, 0xFFFF, 0x0053]
+jp = "畠山"
+en = "Hatakeyama"
+
+[[player]]
+team = 3
+slot = 20
+codes = [0x007F, 0xFFFF, 0x0066]
+jp = "宮里"
+en = "Miyazato"
+
+[[player]]
+team = 3
+slot = 21
+codes = [0x0064, 0xFFFF, 0x00BE]
+jp = "佐伯"
+en = "Saeki"
+
+[[player]]
+team = 3
+slot = 22
+codes = [0x0039, 0xFFFF, 0x008B]
+jp = "横谷"
+en = "Yokoya"
+
+[[player]]
+team = 3
+slot = 23
+codes = [0x0083, 0xFFFF, 0x003A]
+jp = "鈴木"
+en = "Suzuki"
+
+# ---- team 4: Hanshin Tigers
+[[player]]
+team = 4
+slot = 0
+codes = [0xFFFF, 0x0041, 0xFFFF]
+jp = "藪"
+en = "Yabu"
+
+[[player]]
+team = 4
+slot = 1
+codes = [0x0046, 0xFFFF, 0x00C9]
+jp = "湯舟"
+en = "Yufune"
+
+[[player]]
+team = 4
+slot = 2
+codes = [0x0053, 0xFFFF, 0x0060]
+jp = "山崎"
+en = "Yamasaki"
+
+[[player]]
+team = 4
+slot = 3
+codes = [0x000E, 0xFFFF, 0x0094]
+jp = "猪俣"
+en = "Inomata"
+
+[[player]]
+team = 4
+slot = 4
+codes = [0x002D, 0xFFFF, 0x0038]
+jp = "郭李"
+en = "Kakuri"
+
+[[player]]
+team = 4
+slot = 5
+codes = [0x00A9, 0xFFFF, 0x00AF]
+jp = "中西"
+en = "Nakanishi"
+
+[[player]]
+team = 4
+slot = 6
+codes = [0x0047, 0xFFFF, 0x00A8]
+jp = "弓長"
+en = "Yuminaga"
+
+[[player]]
+team = 4
+slot = 7
+codes = [0x00CC, 0xFFFF, 0x003F]
+jp = "古溝"
+en = "Furumizo"
+
+[[player]]
+team = 4
+slot = 8
+codes = [0x002E, 0xFFFF, 0x0029]
+jp = "関川"
+en = "Sekikawa"
+
+[[player]]
+team = 4
+slot = 9
+codes = [0x003A, 0xFFFF, 0x009E]
+jp = "木戸"
+en = "Kido"
+
+[[player]]
+team = 4
+slot = 10
+codes = [0x0028, 0xFFFF, 0x008A]
+jp = "和田"
+en = "Wada"
+
+[[player]]
+team = 4
+slot = 11
+codes = [0x0044, 0xFFFF, 0x006F]
+jp = "久慈"
+en = "Kuji"
+
+[[player]]
+team = 4
+slot = 12
+codes = [0x00FB, 0x00FC, 0x00FD]
+jp = "オマリー"
+en = "O'Malley"
+
+[[player]]
+team = 4
+slot = 13
+codes = [0x0000, 0xFFFF, 0x0029]
+jp = "鮎川"
+en = "Ayukawa"
+
+[[player]]
+team = 4
+slot = 14
+codes = [0x0007, 0xFFFF, 0x003A]
+jp = "八木"
+en = "Yagi"
+
+[[player]]
+team = 4
+slot = 15
+codes = [0x0020, 0xFFFF, 0x00BC]
+jp = "岡本"
+en = "Okamoto"
+
+[[player]]
+team = 4
+slot = 16
+codes = [0x000C, 0xFFFF, 0x002C]
+jp = "石嶺"
+en = "Ishimine"
+
+[[player]]
+team = 4
+slot = 17
+codes = [0x0070, 0xFFFF, 0x0071]
+jp = "新庄"
+en = "Shinjo"
+
+[[player]]
+team = 4
+slot = 18
+codes = [0x002F, 0xFFFF, 0x0053]
+jp = "亀山"
+en = "Kameyama"
+
+[[player]]
+team = 4
+slot = 19
+codes = [0x006C, 0x005C, 0x0062]
+jp = "南牟礼"
+en = "Namure"
+
+[[player]]
+team = 4
+slot = 20
+codes = [0x00F8, 0x00F9, 0x00FA]
+jp = "ディアー"
+en = "Deer"
+
+[[player]]
+team = 4
+slot = 21
+codes = [0x00A8, 0xFFFF, 0x006B]
+jp = "長嶋"
+en = "Nagashima"
+
+[[player]]
+team = 4
+slot = 22
+codes = [0x0072, 0xFFFF, 0x0047]
+jp = "真弓"
+en = "Mayumi"
+
+[[player]]
+team = 4
+slot = 23
+codes = [0x00C3, 0xFFFF, 0x0053]
+jp = "桧山"
+en = "Hiyama"
+
+# ---- team 5: Hiroshima Carp
+[[player]]
+team = 5
+slot = 0
+codes = [0x0027, 0xFFFF, 0x00C7]
+jp = "紀藤"
+en = "Kito"
+
+[[player]]
+team = 5
+slot = 1
+codes = [0x003D, 0x00C0, 0x00CD]
+jp = "北別府"
+en = "Kitabeppu"
+
+[[player]]
+team = 5
+slot = 2
+codes = [0x0029, 0xFFFF, 0x0043]
+jp = "川口"
+en = "Kawaguchi"
+
+[[player]]
+team = 5
+slot = 3
+codes = [0x0083, 0x003A, 0x009C]
+jp = "鈴木哲"
+en = "T.Suzuki"
+
+[[player]]
+team = 5
+slot = 4
+codes = [0x0064, 0x00B3, 0x0020]
+jp = "佐々岡"
+en = "Sasaoka"
+
+[[player]]
+team = 5
+slot = 5
+codes = [0x003E, 0xFFFF, 0x00C7]
+jp = "近藤"
+en = "Kondo"
+
+[[player]]
+team = 5
+slot = 6
+codes = [0x00AC, 0xFFFF, 0x0098]
+jp = "望月"
+en = "Mochizuki"
+
+[[player]]
+team = 5
+slot = 7
+codes = [0x001F, 0xFFFF, 0x00B2]
+jp = "大野"
+en = "Ono"
+
+[[player]]
+team = 5
+slot = 8
+codes = [0x00AF, 0xFFFF, 0x0053]
+jp = "西山"
+en = "Nishiyama"
+
+[[player]]
+team = 5
+slot = 9
+codes = [0x0084, 0xFFFF, 0x009E]
+jp = "瀬戸"
+en = "Seto"
+
+[[player]]
+team = 5
+slot = 10
+codes = [0xFFFF, 0x008E, 0xFFFF]
+jp = "高"
+en = "Taka"
+
+[[player]]
+team = 5
+slot = 11
+codes = [0x0075, 0xFFFF, 0x008A]
+jp = "正田"
+en = "Shoda"
+
+[[player]]
+team = 5
+slot = 12
+codes = [0x010A, 0x010B, 0x010C]
+jp = "小早川毅"
+en = "Kobayakawa"
+
+[[player]]
+team = 5
+slot = 13
+codes = [0x00B2, 0xFFFF, 0x0065]
+jp = "野村"
+en = "Nomura"
+
+[[player]]
+team = 5
+slot = 14
+codes = [0x0055, 0xFFFF, 0x00C7]
+jp = "江藤"
+en = "Eto"
+
+[[player]]
+team = 5
+slot = 15
+codes = [0x00E9, 0x00EA, 0x00EB]
+jp = "メディーナ"
+en = "Medina"
+
+[[player]]
+team = 5
+slot = 16
+codes = [0x0053, 0xFFFF, 0x008A]
+jp = "山田"
+en = "Yamada"
+
+[[player]]
+team = 5
+slot = 17
+codes = [0x0022, 0xFFFF, 0x002B]
+jp = "緒方"
+en = "Ogata"
+
+[[player]]
+team = 5
+slot = 18
+codes = [0x0093, 0xFFFF, 0x008A]
+jp = "前田"
+en = "Maeda"
+
+[[player]]
+team = 5
+slot = 19
+codes = [0x008D, 0xFFFF, 0x008A]
+jp = "町田"
+en = "Machida"
+
+[[player]]
+team = 5
+slot = 20
+codes = [0x00AF, 0xFFFF, 0x008A]
+jp = "西田"
+en = "Nishida"
+
+[[player]]
+team = 5
+slot = 21
+codes = [0xFFFF, 0x001B, 0xFFFF]
+jp = "音"
+en = "Oto"
+
+[[player]]
+team = 5
+slot = 22
+codes = [0x0076, 0xFFFF, 0x00C6]
+jp = "仁平"
+en = "Nihira"
+
+[[player]]
+team = 5
+slot = 23
+codes = [0x003C, 0xFFFF, 0x00BC]
+jp = "金本"
+en = "Kanemoto"
+
+# ---- team 6: Seibu Lions
+[[player]]
+team = 6
+slot = 0
+codes = [0x0058, 0xFFFF, 0x00C7]
+jp = "工藤"
+en = "Kudo"
+
+[[player]]
+team = 6
+slot = 1
+codes = [0x0070, 0xFFFF, 0x008B]
+jp = "新谷"
+en = "Shintani"
+
+[[player]]
+team = 6
+slot = 2
+codes = [0xFFFF, 0x002D, 0xFFFF]
+jp = "郭"
+en = "Kaku"
+
+[[player]]
+team = 6
+slot = 3
+codes = [0x0025, 0xFFFF, 0x00CA]
+jp = "渡辺"
+en = "Watanabe"
+
+[[player]]
+team = 6
+slot = 4
+codes = [0x007A, 0xFFFF, 0x0060]
+jp = "潮崎"
+en = "Shiozaki"
+
+[[player]]
+team = 6
+slot = 5
+codes = [0x000C, 0x000D, 0x0073]
+jp = "石井丈"
+en = "T.Ishii"
+
+[[player]]
+team = 6
+slot = 6
+codes = [0x0077, 0xFFFF, 0x00A4]
+jp = "鹿取"
+en = "Katori"
+
+[[player]]
+team = 6
+slot = 7
+codes = [0x0082, 0xFFFF, 0x0053]
+jp = "杉山"
+en = "Sugiyama"
+
+[[player]]
+team = 6
+slot = 8
+codes = [0x0010, 0xFFFF, 0x00C4]
+jp = "伊東"
+en = "Ito"
+
+[[player]]
+team = 6
+slot = 9
+codes = [0x0018, 0xFFFF, 0x008A]
+jp = "植田"
+en = "Ueda"
+
+[[player]]
+team = 6
+slot = 10
+codes = [0x0085, 0xFFFF, 0x00B4]
+jp = "清原"
+en = "Kiyohara"
+
+[[player]]
+team = 6
+slot = 11
+codes = [0x008A, 0xFFFF, 0x00CA]
+jp = "田辺"
+en = "Tanabe"
+
+[[player]]
+team = 6
+slot = 12
+codes = [0x000C, 0xFFFF, 0x0049]
+jp = "石毛"
+en = "Ishige"
+
+[[player]]
+team = 6
+slot = 13
+codes = [0x0083, 0x003A, 0x004B]
+jp = "鈴木健"
+en = "K.Suzuki"
+
+[[player]]
+team = 6
+slot = 14
+codes = [0x00A7, 0x0031, 0x00B4]
+jp = "奈良原"
+en = "Narahara"
+
+[[player]]
+team = 6
+slot = 15
+codes = [0xFFFF, 0x009A, 0xFFFF]
+jp = "辻"
+en = "Tsuji"
+
+[[player]]
+team = 6
+slot = 16
+codes = [0x0125, 0x0126, 0x0127]
+jp = "パグリアルロ"
+en = "Pagliarulo"
+
+[[player]]
+team = 6
+slot = 17
+codes = [0x008C, 0xFFFF, 0x00AA]
+jp = "垣内"
+en = "Kakiuchi"
+
+[[player]]
+team = 6
+slot = 18
+codes = [0x009F, 0xFFFF, 0x006A]
+jp = "笘篠"
+en = "Tomashino"
+
+[[player]]
+team = 6
+slot = 19
+codes = [0x0064, 0x00B3, 0x003A]
+jp = "佐々木"
+en = "Sasaki"
+
+[[player]]
+team = 6
+slot = 20
+codes = [0x00AB, 0x0086, 0x008A]
+jp = "羽生田"
+en = "Hanyuda"
+
+[[player]]
+team = 6
+slot = 21
+codes = [0x001F, 0xFFFF, 0x0095]
+jp = "大塚"
+en = "Otsuka"
+
+[[player]]
+team = 6
+slot = 22
+codes = [0x0006, 0xFFFF, 0x00CB]
+jp = "安部"
+en = "Abe"
+
+[[player]]
+team = 6
+slot = 23
+codes = [0x0101, 0x0102, 0x0103]
+jp = "ブリューワ"
+en = "Brewer"
+
+# ---- team 7: Fukuoka Daiei Hawks
+[[player]]
+team = 7
+slot = 0
+codes = [0x003B, 0xFFFF, 0x008A]
+jp = "吉田"
+en = "Yoshida"
+
+[[player]]
+team = 7
+slot = 1
+codes = [0x0023, 0x008A, 0x00CB]
+jp = "若田部"
+en = "Wakatabe"
+
+[[player]]
+team = 7
+slot = 2
+codes = [0x00AA, 0xFFFF, 0x0053]
+jp = "内山"
+en = "Uchiyama"
+
+[[player]]
+team = 7
+slot = 3
+codes = [0x0025, 0x00CA, 0x0092]
+jp = "渡辺智"
+en = "T.Watanabe"
+
+[[player]]
+team = 7
+slot = 4
+codes = [0x007B, 0xFFFF, 0x004F]
+jp = "下柳"
+en = "Shimoyanagi"
+
+[[player]]
+team = 7
+slot = 5
+codes = [0x0025, 0x00CA, 0x0040]
+jp = "渡辺秀"
+en = "S.Watanabe"
+
+[[player]]
+team = 7
+slot = 6
+codes = [0x0009, 0xFFFF, 0x0034]
+jp = "足利"
+en = "Ashikaga"
+
+[[player]]
+team = 7
+slot = 7
+codes = [0x011C, 0x011D, 0x011E]
+jp = "シグペン"
+en = "Thigpen"
+
+[[player]]
+team = 7
+slot = 8
+codes = [0x003B, 0xFFFF, 0x001C]
+jp = "吉永"
+en = "Yoshinaga"
+
+[[player]]
+team = 7
+slot = 9
+codes = [0x00BF, 0xFFFF, 0x00AE]
+jp = "浜名"
+en = "Hamana"
+
+[[player]]
+team = 7
+slot = 10
+codes = [0x00A0, 0xFFFF, 0x001C]
+jp = "松永"
+en = "Matsunaga"
+
+[[player]]
+team = 7
+slot = 11
+codes = [0x0057, 0xFFFF, 0x0024]
+jp = "森脇"
+en = "Moriwaki"
+
+[[player]]
+team = 7
+slot = 12
+codes = [0x00C7, 0xFFFF, 0x00BC]
+jp = "藤本"
+en = "Fujimoto"
+
+[[player]]
+team = 7
+slot = 13
+codes = [0x0046, 0x0014, 0x008B]
+jp = "湯上谷"
+en = "Yugamidani"
+
+[[player]]
+team = 7
+slot = 14
+codes = [0x0110, 0x0111, 0x0112]
+jp = "トラックスラー"
+en = "Traxler"
+
+[[player]]
+team = 7
+slot = 15
+codes = [0x0068, 0xFFFF, 0x0029]
+jp = "小川"
+en = "Ogawa"
+
+[[player]]
+team = 7
+slot = 16
+codes = [0x0068, 0x0044, 0x00BA]
+jp = "小久保"
+en = "Kokubo"
+
+[[player]]
+team = 7
+slot = 17
+codes = [0x0053, 0xFFFF, 0x0043]
+jp = "山口"
+en = "Yamaguchi"
+
+[[player]]
+team = 7
+slot = 18
+codes = [0x0002, 0xFFFF, 0x0053]
+jp = "秋山"
+en = "Akiyama"
+
+[[player]]
+team = 7
+slot = 19
+codes = [0x0116, 0x0117, 0x0118]
+jp = "ライマー"
+en = "Reimer"
+
+[[player]]
+team = 7
+slot = 20
+codes = [0x0023, 0xFFFF, 0x000D]
+jp = "若井"
+en = "Wakai"
+
+[[player]]
+team = 7
+slot = 21
+codes = [0x0053, 0xFFFF, 0x0060]
+jp = "山崎"
+en = "Yamasaki"
+
+[[player]]
+team = 7
+slot = 22
+codes = [0x0119, 0x011A, 0x011B]
+jp = "カズ山本"
+en = "K.Yamamoto"
+
+[[player]]
+team = 7
+slot = 23
+codes = [0x001F, 0xFFFF, 0x006D]
+jp = "大道"
+en = "Omichi"
+
+# ---- team 8: Orix BlueWave
+[[player]]
+team = 8
+slot = 0
+codes = [0x00B2, 0xFFFF, 0x008A]
+jp = "野田"
+en = "Noda"
+
+[[player]]
+team = 8
+slot = 1
+codes = [0x00A8, 0x008B, 0x0029]
+jp = "長谷川"
+en = "Hasegawa"
+
+[[player]]
+team = 8
+slot = 2
+codes = [0x00B9, 0xFFFF, 0x00B2]
+jp = "星野"
+en = "Hoshino"
+
+[[player]]
+team = 8
+slot = 3
+codes = [0x0064, 0x00C7, 0x0067]
+jp = "佐藤義"
+en = "Y.Sato"
+
+[[player]]
+team = 8
+slot = 4
+codes = [0x008E, 0x00B5, 0x0030]
+jp = "高橋功"
+en = "K.Takahashi"
+
+[[player]]
+team = 8
+slot = 5
+codes = [0x0053, 0xFFFF, 0x001A]
+jp = "山沖"
+en = "Yamaoki"
+
+[[player]]
+team = 8
+slot = 6
+codes = [0x0010, 0x00C7, 0x0035]
+jp = "伊藤隆"
+en = "T.Ito"
+
+[[player]]
+team = 8
+slot = 7
+codes = [0x0025, 0xFFFF, 0x00CA]
+jp = "渡辺"
+en = "Watanabe"
+
+[[player]]
+team = 8
+slot = 8
+codes = [0x008E, 0xFFFF, 0x008A]
+jp = "高田"
+en = "Takada"
+
+[[player]]
+team = 8
+slot = 9
+codes = [0x008E, 0xFFFF, 0x006B]
+jp = "高嶋"
+en = "Takashima"
+
+[[player]]
+team = 8
+slot = 10
+codes = [0x0107, 0x0108, 0x0109]
+jp = "キャブレラ"
+en = "Cabrera"
+
+[[player]]
+team = 8
+slot = 11
+codes = [0x00C8, 0xFFFF, 0x0031]
+jp = "福良"
+en = "Fukura"
+
+[[player]]
+team = 8
+slot = 12
+codes = [0x0068, 0xFFFF, 0x0029]
+jp = "小川"
+en = "Ogawa"
+
+[[player]]
+team = 8
+slot = 13
+codes = [0x0037, 0xFFFF, 0x002A]
+jp = "勝呂"
+en = "Suguro"
+
+[[player]]
+team = 8
+slot = 14
+codes = [0x0020, 0xFFFF, 0x008A]
+jp = "岡田"
+en = "Okada"
+
+[[player]]
+team = 8
+slot = 15
+codes = [0x00C7, 0xFFFF, 0x000D]
+jp = "藤井"
+en = "Fujii"
+
+[[player]]
+team = 8
+slot = 16
+codes = [0x008A, 0xFFFF, 0x0043]
+jp = "田口"
+en = "Taguchi"
+
+[[player]]
+team = 8
+slot = 17
+codes = [0x00BC, 0xFFFF, 0x00AF]
+jp = "本西"
+en = "Motonishi"
+
+[[player]]
+team = 8
+slot = 18
+codes = [0x006E, 0xFFFF, 0x00B4]
+jp = "柴原"
+en = "Shibahara"
+
+[[player]]
+team = 8
+slot = 19
+codes = [0x008E, 0x00B5, 0x0092]
+jp = "高橋智"
+en = "T.Takahashi"
+
+[[player]]
+team = 8
+slot = 20
+codes = [0x010D, 0x010E, 0x010F]
+jp = "イチロー"
+en = "Ichiro"
+
+[[player]]
+team = 8
+slot = 21
+codes = [0x00E3, 0x00E4, 0x00E5]
+jp = "タイゲイニー"
+en = "Gainey"
+
+[[player]]
+team = 8
+slot = 22
+codes = [0x0065, 0xFFFF, 0x0014]
+jp = "村上"
+en = "Murakami"
+
+[[player]]
+team = 8
+slot = 23
+codes = [0x00C6, 0xFFFF, 0x0095]
+jp = "平塚"
+en = "Hiratsuka"
+
+# ---- team 9: Chiba Lotte Marines
+[[player]]
+team = 9
+slot = 0
+codes = [0x0010, 0x0031, 0x00CB]
+jp = "伊良部"
+en = "Irabu"
+
+[[player]]
+team = 9
+slot = 1
+codes = [0x0093, 0xFFFF, 0x008A]
+jp = "前田"
+en = "Maeda"
+
+[[player]]
+team = 9
+slot = 2
+codes = [0xFFFF, 0x0019, 0xFFFF]
+jp = "榎"
+en = "Enoki"
+
+[[player]]
+team = 9
+slot = 3
+codes = [0x0068, 0x007F, 0x0053]
+jp = "小宮山"
+en = "Komiyama"
+
+[[player]]
+team = 9
+slot = 4
+codes = [0x0033, 0xFFFF, 0x00BC]
+jp = "河本"
+en = "Kawamoto"
+
+[[player]]
+team = 9
+slot = 5
+codes = [0x001E, 0xFFFF, 0x0029]
+jp = "園川"
+en = "Sonokawa"
+
+[[player]]
+team = 9
+slot = 6
+codes = [0x00C6, 0xFFFF, 0x00B0]
+jp = "平沼"
+en = "Hiranuma"
+
+[[player]]
+team = 9
+slot = 7
+codes = [0x00D1, 0xFFFF, 0x00BC]
+jp = "成本"
+en = "Narimoto"
+
+[[player]]
+team = 9
+slot = 8
+codes = [0x009D, 0xFFFF, 0x009B]
+jp = "定詰"
+en = "Sadazume"
+
+[[player]]
+team = 9
+slot = 9
+codes = [0x000A, 0xFFFF, 0x004F]
+jp = "青柳"
+en = "Aoyagi"
+
+[[player]]
+team = 9
+slot = 10
+codes = [0x000B, 0xFFFF, 0x005E]
+jp = "愛甲"
+en = "Aiko"
+
+[[player]]
+team = 9
+slot = 11
+codes = [0xFFFF, 0x00A6, 0xFFFF]
+jp = "堀"
+en = "Hori"
+
+[[player]]
+team = 9
+slot = 12
+codes = [0x00C2, 0xFFFF, 0x0080]
+jp = "初芝"
+en = "Hatsushiba"
+
+[[player]]
+team = 9
+slot = 13
+codes = [0x006C, 0xFFFF, 0x00D0]
+jp = "南渕"
+en = "Minamibuchi"
+
+[[player]]
+team = 9
+slot = 14
+codes = [0x000F, 0x0003, 0x0005]
+jp = "五十嵐"
+en = "Igarashi"
+
+[[player]]
+team = 9
+slot = 15
+codes = [0x0069, 0xFFFF, 0x008A]
+jp = "島田"
+en = "Shimada"
+
+[[player]]
+team = 9
+slot = 16
+codes = [0x0054, 0xFFFF, 0x0043]
+jp = "樋口"
+en = "Higuchi"
+
+[[player]]
+team = 9
+slot = 17
+codes = [0x0122, 0x0123, 0x0124]
+jp = "ミューレン"
+en = "Mullen"
+
+[[player]]
+team = 9
+slot = 18
+codes = [0x00C6, 0xFFFF, 0x000D]
+jp = "平井"
+en = "Hirai"
+
+[[player]]
+team = 9
+slot = 19
+codes = [0x00C6, 0xFFFF, 0x00B2]
+jp = "平野"
+en = "Hirano"
+
+[[player]]
+team = 9
+slot = 20
+codes = [0x0113, 0x0114, 0x0115]
+jp = "ホール"
+en = "Hall"
+
+[[player]]
+team = 9
+slot = 21
+codes = [0x0053, 0xFFFF, 0x007B]
+jp = "山下"
+en = "Yamashita"
+
+[[player]]
+team = 9
+slot = 22
+codes = [0x00AF, 0xFFFF, 0x0065]
+jp = "西村"
+en = "Nishimura"
+
+[[player]]
+team = 9
+slot = 23
+codes = [0x0006, 0xFFFF, 0x00C7]
+jp = "安藤"
+en = "Ando"
+
+# ---- team 10: Kintetsu Buffaloes
+[[player]]
+team = 10
+slot = 0
+codes = [0x0053, 0xFFFF, 0x0060]
+jp = "山崎"
+en = "Yamasaki"
+
+[[player]]
+team = 10
+slot = 1
+codes = [0x00B2, 0xFFFF, 0x007C]
+jp = "野茂"
+en = "Nomo"
+
+[[player]]
+team = 10
+slot = 2
+codes = [0x003B, 0xFFFF, 0x000D]
+jp = "吉井"
+en = "Yoshii"
+
+[[player]]
+team = 10
+slot = 3
+codes = [0x0068, 0xFFFF, 0x0011]
+jp = "小池"
+en = "Koike"
+
+[[player]]
+team = 10
+slot = 4
+codes = [0x0013, 0xFFFF, 0x0045]
+jp = "入来"
+en = "Iriki"
+
+[[player]]
+team = 10
+slot = 5
+codes = [0x0064, 0xFFFF, 0x00B2]
+jp = "佐野"
+en = "Sano"
+
+[[player]]
+team = 10
+slot = 6
+codes = [0x0016, 0x0051, 0x00B2]
+jp = "阿波野"
+en = "Awano"
+
+[[player]]
+team = 10
+slot = 7
+codes = [0x0008, 0xFFFF, 0x00A6]
+jp = "赤堀"
+en = "Akahori"
+
+[[player]]
+team = 10
+slot = 8
+codes = [0x005A, 0xFFFF, 0x0053]
+jp = "光山"
+en = "Mitsuyama"
+
+[[player]]
+team = 10
+slot = 9
+codes = [0x00CC, 0x0044, 0x00BA]
+jp = "古久保"
+en = "Furukubo"
+
+[[player]]
+team = 10
+slot = 10
+codes = [0x001F, 0xFFFF, 0x0069]
+jp = "大島"
+en = "Oshima"
+
+[[player]]
+team = 10
+slot = 11
+codes = [0x003B, 0xFFFF, 0x008A]
+jp = "吉田"
+en = "Yoshida"
+
+[[player]]
+team = 10
+slot = 12
+codes = [0x000C, 0xFFFF, 0x000D]
+jp = "石井"
+en = "Ishii"
+
+[[player]]
+team = 10
+slot = 13
+codes = [0x001F, 0xFFFF, 0x000C]
+jp = "大石"
+en = "Oishi"
+
+[[player]]
+team = 10
+slot = 14
+codes = [0x003C, 0xFFFF, 0x0065]
+jp = "金村"
+en = "Kanemura"
+
+[[player]]
+team = 10
+slot = 15
+codes = [0x0006, 0xFFFF, 0x0091]
+jp = "安達"
+en = "Adachi"
+
+[[player]]
+team = 10
+slot = 16
+codes = [0x007D, 0xFFFF, 0x0043]
+jp = "水口"
+en = "Mizuguchi"
+
+[[player]]
+team = 10
+slot = 17
+codes = [0x00A9, 0xFFFF, 0x0065]
+jp = "中村"
+en = "Nakamura"
+
+[[player]]
+team = 10
+slot = 18
+codes = [0x0083, 0xFFFF, 0x003A]
+jp = "鈴木"
+en = "Suzuki"
+
+[[player]]
+team = 10
+slot = 19
+codes = [0x0065, 0xFFFF, 0x0014]
+jp = "村上"
+en = "Murakami"
+
+[[player]]
+team = 10
+slot = 20
+codes = [0x00AA, 0xFFFF, 0x007E]
+jp = "内匠"
+en = "Takumi"
+
+[[player]]
+team = 10
+slot = 21
+codes = [0x00EC, 0x00ED, 0x00EE]
+jp = "ブライアント"
+en = "Bryant"
+
+[[player]]
+team = 10
+slot = 22
+codes = [0x00A9, 0xFFFF, 0x00B1]
+jp = "中根"
+en = "Nakane"
+
+[[player]]
+team = 10
+slot = 23
+codes = [0x0128, 0x0129, 0x012A]
+jp = "スチーブンス"
+en = "Stevens"
+
+# ---- team 11: Nippon-Ham Fighters
+[[player]]
+team = 11
+slot = 0
+codes = [0x0033, 0xFFFF, 0x00B2]
+jp = "河野"
+en = "Kawano"
+
+[[player]]
+team = 11
+slot = 1
+codes = [0x00AF, 0xFFFF, 0x0060]
+jp = "西崎"
+en = "Nishizaki"
+
+[[player]]
+team = 11
+slot = 2
+codes = [0x00CF, 0xFFFF, 0x008A]
+jp = "武田"
+en = "Takeda"
+
+[[player]]
+team = 11
+slot = 3
+codes = [0x011F, 0x0120, 0x0121]
+jp = "グロス"
+en = "Gross"
+
+[[player]]
+team = 11
+slot = 4
+codes = [0x0080, 0xFFFF, 0x0048]
+jp = "芝草"
+en = "Shibakusa"
+
+[[player]]
+team = 11
+slot = 5
+codes = [0x00A0, 0xFFFF, 0x0015]
+jp = "松浦"
+en = "Matsuura"
+
+[[player]]
+team = 11
+slot = 6
+codes = [0x0081, 0x000D, 0x005D]
+jp = "白井康"
+en = "Y.Shirai"
+
+[[player]]
+team = 11
+slot = 7
+codes = [0x003C, 0xFFFF, 0x000C]
+jp = "金石"
+en = "Kaneishi"
+
+[[player]]
+team = 11
+slot = 8
+codes = [0x008A, 0xFFFF, 0x0065]
+jp = "田村"
+en = "Tamura"
+
+[[player]]
+team = 11
+slot = 9
+codes = [0x008A, 0xFFFF, 0x0043]
+jp = "田口"
+en = "Taguchi"
+
+[[player]]
+team = 11
+slot = 10
+codes = [0x004C, 0xFFFF, 0x0084]
+jp = "広瀬"
+en = "Hirose"
+
+[[player]]
+team = 11
+slot = 11
+codes = [0x0081, 0xFFFF, 0x000D]
+jp = "白井"
+en = "Shirai"
+
+[[player]]
+team = 11
+slot = 12
+codes = [0x0032, 0xFFFF, 0x0020]
+jp = "片岡"
+en = "Kataoka"
+
+[[player]]
+team = 11
+slot = 13
+codes = [0x00DA, 0x00DB, 0x00DC]
+jp = "シュー"
+en = "Schu"
+
+[[player]]
+team = 11
+slot = 14
+codes = [0x008E, 0xFFFF, 0x003A]
+jp = "高木"
+en = "Takagi"
+
+[[player]]
+team = 11
+slot = 15
+codes = [0x0068, 0xFFFF, 0x0029]
+jp = "小川"
+en = "Ogawa"
+
+[[player]]
+team = 11
+slot = 16
+codes = [0x00C7, 0xFFFF, 0x0069]
+jp = "藤島"
+en = "Fujishima"
+
+[[player]]
+team = 11
+slot = 17
+codes = [0x001F, 0xFFFF, 0x0069]
+jp = "大島"
+en = "Oshima"
+
+[[player]]
+team = 11
+slot = 18
+codes = [0x008A, 0xFFFF, 0x00A9]
+jp = "田中"
+en = "Tanaka"
+
+[[player]]
+team = 11
+slot = 19
+codes = [0x0083, 0xFFFF, 0x003A]
+jp = "鈴木"
+en = "Suzuki"
+
+[[player]]
+team = 11
+slot = 20
+codes = [0x00A9, 0xFFFF, 0x0069]
+jp = "中島"
+en = "Nakajima"
+
+[[player]]
+team = 11
+slot = 21
+codes = [0x00D7, 0x00D8, 0x00D9]
+jp = "ウィンタース"
+en = "Winters"
+
+[[player]]
+team = 11
+slot = 22
+codes = [0x000F, 0x0003, 0x0005]
+jp = "五十嵐"
+en = "Igarashi"
+
+[[player]]
+team = 11
+slot = 23
+codes = [0x003A, 0xFFFF, 0x0065]
+jp = "木村"
+en = "Kimura"
+
+# ---- team 12: Central League All-Stars
+[[player]]
+team = 12
+slot = 0
+codes = [0x0012, 0xFFFF, 0x00A9]
+jp = "今中"
+en = "Imanaka"
+
+[[player]]
+team = 12
+slot = 1
+codes = [0x00A3, 0xFFFF, 0x00B4]
+jp = "槙原"
+en = "Makihara"
+
+[[player]]
+team = 12
+slot = 2
+codes = [0x005F, 0x00C7, 0x0035]
+jp = "斎藤隆"
+en = "T.Saito"
+
+[[player]]
+team = 12
+slot = 3
+codes = [0xFFFF, 0x0041, 0xFFFF]
+jp = "藪"
+en = "Yabu"
+
+[[player]]
+team = 12
+slot = 4
+codes = [0x0042, 0xFFFF, 0x008A]
+jp = "桑田"
+en = "Kuwata"
+
+[[player]]
+team = 12
+slot = 5
+codes = [0x0053, 0xFFFF, 0x00BC]
+jp = "山本"
+en = "Yamamoto"
+
+[[player]]
+team = 12
+slot = 6
+codes = [0x0027, 0xFFFF, 0x00C7]
+jp = "紀藤"
+en = "Kito"
+
+[[player]]
+team = 12
+slot = 7
+codes = [0x008E, 0xFFFF, 0x0096]
+jp = "高津"
+en = "Takatsu"
+
+[[player]]
+team = 12
+slot = 8
+codes = [0x0028, 0xFFFF, 0x008A]
+jp = "和田"
+en = "Wada"
+
+[[player]]
+team = 12
+slot = 9
+codes = [0x0070, 0xFFFF, 0x0071]
+jp = "新庄"
+en = "Shinjo"
+
+[[player]]
+team = 12
+slot = 10
+codes = [0x002F, 0xFFFF, 0x0053]
+jp = "亀山"
+en = "Kameyama"
+
+[[player]]
+team = 12
+slot = 11
+codes = [0x00FB, 0x00FC, 0x00FD]
+jp = "オマリー"
+en = "O'Malley"
+
+[[player]]
+team = 12
+slot = 12
+codes = [0x00B2, 0xFFFF, 0x0065]
+jp = "野村"
+en = "Nomura"
+
+[[player]]
+team = 12
+slot = 13
+codes = [0x0093, 0xFFFF, 0x008A]
+jp = "前田"
+en = "Maeda"
+
+[[player]]
+team = 12
+slot = 14
+codes = [0x0090, 0xFFFF, 0x00AD]
+jp = "立浪"
+en = "Tatsunami"
+
+[[player]]
+team = 12
+slot = 15
+codes = [0x001F, 0xFFFF, 0x00A1]
+jp = "大豊"
+en = "Taiho"
+
+[[player]]
+team = 12
+slot = 16
+codes = [0x00F5, 0x00F6, 0x00F7]
+jp = "パウエル"
+en = "Powell"
+
+[[player]]
+team = 12
+slot = 17
+codes = [0x00A0, 0xFFFF, 0x000D]
+jp = "松井"
+en = "Matsui"
+
+[[player]]
+team = 12
+slot = 18
+codes = [0x0065, 0xFFFF, 0x008A]
+jp = "村田"
+en = "Murata"
+
+[[player]]
+team = 12
+slot = 19
+codes = [0x00CC, 0xFFFF, 0x008A]
+jp = "古田"
+en = "Furuta"
+
+[[player]]
+team = 12
+slot = 20
+codes = [0x004C, 0xFFFF, 0x0061]
+jp = "広沢"
+en = "Hirosawa"
+
+[[player]]
+team = 12
+slot = 21
+codes = [0x0011, 0xFFFF, 0x0053]
+jp = "池山"
+en = "Ikeyama"
+
+[[player]]
+team = 12
+slot = 22
+codes = [0x00EF, 0x00F0, 0x00F1]
+jp = "ブラッグス"
+en = "Braggs"
+
+[[player]]
+team = 12
+slot = 23
+codes = [0x00BD, 0xFFFF, 0x0053]
+jp = "畠山"
+en = "Hatakeyama"
+
+# ---- team 13: Pacific League All-Stars
+[[player]]
+team = 13
+slot = 0
+codes = [0x0010, 0x0031, 0x00CB]
+jp = "伊良部"
+en = "Irabu"
+
+[[player]]
+team = 13
+slot = 1
+codes = [0x00B2, 0xFFFF, 0x007C]
+jp = "野茂"
+en = "Nomo"
+
+[[player]]
+team = 13
+slot = 2
+codes = [0x0064, 0x00C7, 0x0067]
+jp = "佐藤義"
+en = "Y.Sato"
+
+[[player]]
+team = 13
+slot = 3
+codes = [0x003B, 0xFFFF, 0x008A]
+jp = "吉田"
+en = "Yoshida"
+
+[[player]]
+team = 13
+slot = 4
+codes = [0x0082, 0xFFFF, 0x0053]
+jp = "杉山"
+en = "Sugiyama"
+
+[[player]]
+team = 13
+slot = 5
+codes = [0x0070, 0xFFFF, 0x008B]
+jp = "新谷"
+en = "Shintani"
+
+[[player]]
+team = 13
+slot = 6
+codes = [0x00AF, 0xFFFF, 0x0060]
+jp = "西崎"
+en = "Nishizaki"
+
+[[player]]
+team = 13
+slot = 7
+codes = [0x0008, 0xFFFF, 0x00A6]
+jp = "赤堀"
+en = "Akahori"
+
+[[player]]
+team = 13
+slot = 8
+codes = [0x010D, 0x010E, 0x010F]
+jp = "イチロー"
+en = "Ichiro"
+
+[[player]]
+team = 13
+slot = 9
+codes = [0x0068, 0xFFFF, 0x0029]
+jp = "小川"
+en = "Ogawa"
+
+[[player]]
+team = 13
+slot = 10
+codes = [0x00A0, 0xFFFF, 0x001C]
+jp = "松永"
+en = "Matsunaga"
+
+[[player]]
+team = 13
+slot = 11
+codes = [0x0110, 0x0111, 0x0112]
+jp = "トラックスラー"
+en = "Traxler"
+
+[[player]]
+team = 13
+slot = 12
+codes = [0x0002, 0xFFFF, 0x0053]
+jp = "秋山"
+en = "Akiyama"
+
+[[player]]
+team = 13
+slot = 13
+codes = [0x0064, 0x00B3, 0x003A]
+jp = "佐々木"
+en = "Sasaki"
+
+[[player]]
+team = 13
+slot = 14
+codes = [0x0085, 0xFFFF, 0x00B4]
+jp = "清原"
+en = "Kiyohara"
+
+[[player]]
+team = 13
+slot = 15
+codes = [0x0010, 0xFFFF, 0x00C4]
+jp = "伊東"
+en = "Ito"
+
+[[player]]
+team = 13
+slot = 16
+codes = [0x000C, 0xFFFF, 0x0049]
+jp = "石毛"
+en = "Ishige"
+
+[[player]]
+team = 13
+slot = 17
+codes = [0xFFFF, 0x009A, 0xFFFF]
+jp = "辻"
+en = "Tsuji"
+
+[[player]]
+team = 13
+slot = 18
+codes = [0x00C2, 0xFFFF, 0x0080]
+jp = "初芝"
+en = "Hatsushiba"
+
+[[player]]
+team = 13
+slot = 19
+codes = [0x008A, 0xFFFF, 0x00A9]
+jp = "田中"
+en = "Tanaka"
+
+[[player]]
+team = 13
+slot = 20
+codes = [0x004C, 0xFFFF, 0x0084]
+jp = "広瀬"
+en = "Hirose"
+
+[[player]]
+team = 13
+slot = 21
+codes = [0x008A, 0xFFFF, 0x0065]
+jp = "田村"
+en = "Tamura"
+
+[[player]]
+team = 13
+slot = 22
+codes = [0x000C, 0xFFFF, 0x000D]
+jp = "石井"
+en = "Ishii"
+
+[[player]]
+team = 13
+slot = 23
+codes = [0x0083, 0xFFFF, 0x003A]
+jp = "鈴木"
+en = "Suzuki"
