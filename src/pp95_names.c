@@ -23,8 +23,10 @@
  * The atlas reuses the sheet's own cells (codes 0..ATLAS_SLOTS*3-1), so the
  * cells keep the sheet's CLUT: index 1 face, index 2 outline. When the game
  * uploads the sheet again (LoadImage into its rectangle) the resident English
- * cells are written back before the next name is drawn. All of this is armed
- * only while the package feature "English Text" is enabled.
+ * cells are written back before the next name is drawn. A loaded savestate
+ * brings back its own VRAM, with sprites still pointing at cells in it, so the
+ * slot table is read back from the restored sheet. All of this is armed only
+ * while the package feature "English Text" is enabled.
  */
 #include <stdint.h>
 #include <stdio.h>
@@ -32,6 +34,7 @@
 
 #include "cpu_state.h"
 #include "func_override.h"
+#include "gpu.h"
 #include "mod_plugins.h"
 
 #define PP95_PLUGIN_ID "slps-00016.english"
@@ -68,7 +71,8 @@ static int16_t  s_slot_of[PP95_NAME_COUNT];   /* -1 when not resident */
 static uint32_t s_tick;
 static int      s_sheet_reloaded;             /* game uploaded the sheet */
 static int      s_ready;
-static uint64_t s_hits, s_misses, s_uploads, s_reloads;
+static int      s_restored;                   /* sheet came from a savestate */
+static uint64_t s_hits, s_misses, s_uploads, s_reloads, s_recovered;
 
 static void reset_atlas(void)
 {
@@ -76,6 +80,7 @@ static void reset_atlas(void)
     for (unsigned i = 0; i < PP95_NAME_COUNT; ++i) s_slot_of[i] = -1;
     s_tick = 0;
     s_sheet_reloaded = 0;
+    s_restored = 0;
     s_ready = 1;
 }
 
@@ -100,6 +105,37 @@ static void cell_pos(uint32_t code, uint32_t* x, uint32_t* y)
     *x = SHEET_X + (code & 7u) * 4u;
     *y = (code & ~7u) * 2u;
     while (*y >= SHEET_H) { *y -= SHEET_H; *x += 32u; }
+}
+
+/* Nonzero when atlas slot `slot` of VRAM holds exactly name `name`'s cells. */
+static int slot_holds(unsigned slot, int name)
+{
+    const uint8_t* p = k_name_cells[name];
+    for (unsigned c = 0; c < 3; ++c) {
+        uint32_t x, y;
+        cell_pos(slot * 3u + c, &x, &y);
+        for (unsigned row = 0; row < 16; ++row)
+            for (unsigned col = 0; col < 4; ++col, p += 2)
+                if (gpu_vram_peek((int)(x + col), (int)(y + row)) !=
+                    (uint16_t)(p[0] | (p[1] << 8))) return 0;
+    }
+    return 1;
+}
+
+/* Rebuild the slot table from the sheet a savestate restored. Names on screen
+ * keep their slots, and a later name cannot be written over them. */
+static void on_savestate(void)
+{
+    reset_atlas();
+    for (unsigned i = 0; i < ATLAS_SLOTS; ++i)
+        for (unsigned n = 0; n < PP95_NAME_COUNT; ++n)
+            if (s_slot_of[n] < 0 && slot_holds(i, (int)n)) {
+                s_slot[i].name = (int32_t)n;
+                s_slot_of[n] = (int16_t)i;
+                s_recovered++;
+                break;
+            }
+    s_restored = 1;
 }
 
 /* Call a no-argument game function, keeping every register as it was so the
@@ -136,8 +172,11 @@ static void upload_slot(CPUState* cpu, unsigned slot)
 
 static unsigned claim_slot(CPUState* cpu, int name, int* synced)
 {
-    unsigned best = 0;
-    for (unsigned i = 0; i < ATLAS_SLOTS; ++i) {
+    /* After a savestate, cells this build does not recognise (an older font)
+     * may still be on screen in the low slots; fill free slots from the top. */
+    unsigned best = s_restored ? ATLAS_SLOTS - 1u : 0u;
+    for (unsigned n = 0; n < ATLAS_SLOTS; ++n) {
+        const unsigned i = s_restored ? ATLAS_SLOTS - 1u - n : n;
         if (s_slot[i].name < 0) { best = i; break; }
         if (s_slot[i].used < s_slot[best].used) best = i;
     }
@@ -212,9 +251,10 @@ static int cmd_status(const char* args, char* reply, int cap)
     unsigned resident = 0;
     for (unsigned i = 0; i < ATLAS_SLOTS; ++i) resident += s_slot[i].name >= 0;
     snprintf(reply, (size_t)cap,
-             "{\"hits\":%llu,\"misses\":%llu,\"uploads\":%llu,\"reloads\":%llu,\"resident\":%u}",
+             "{\"hits\":%llu,\"misses\":%llu,\"uploads\":%llu,\"reloads\":%llu,\"recovered\":%llu,\"resident\":%u}",
              (unsigned long long)s_hits, (unsigned long long)s_misses,
-             (unsigned long long)s_uploads, (unsigned long long)s_reloads, resident);
+             (unsigned long long)s_uploads, (unsigned long long)s_reloads,
+             (unsigned long long)s_recovered, resident);
     return 0;
 }
 
@@ -225,11 +265,13 @@ PSX_MOD_CONSTRUCTOR(pp95_register_english_names)
 {
     (void)psx_mod_register_function_override(PP95_PLUGIN_ID ":names", NAME_DRAW,
                                              name_draw, k_draw_guard, 2, FO_CREDIT_SELF);
-    (void)psx_mod_register_function_entry_plugin(PP95_PLUGIN_ID ":sheet", LOAD_IMAGE,
+    /* These callbacks are found by the exact plugin id the package names; a
+     * suffixed id would register but never run. */
+    (void)psx_mod_register_function_entry_plugin(PP95_PLUGIN_ID, LOAD_IMAGE,
                                                  load_image_entry);
-    /* Host atlas bookkeeping does not survive a reset or a restored state:
-     * start again, and the next names drawn rebuild it. */
-    (void)psx_mod_register_session_reset_plugin(PP95_PLUGIN_ID ":names-reset", on_reset);
-    (void)psx_mod_register_savestate_plugin(PP95_PLUGIN_ID ":names-state", on_reset);
+    /* Host atlas bookkeeping does not survive a reset (start again, and the
+     * next names drawn rebuild it) or a restored state (read back from VRAM). */
+    (void)psx_mod_register_session_reset_plugin(PP95_PLUGIN_ID, on_reset);
+    (void)psx_mod_register_savestate_plugin(PP95_PLUGIN_ID, on_savestate);
     (void)psx_mod_register_command("pp95_names", cmd_status);
 }

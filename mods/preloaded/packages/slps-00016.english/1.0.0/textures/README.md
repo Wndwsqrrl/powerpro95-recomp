@@ -3,4 +3,7 @@ English replacement artwork for the "English Graphics" feature, in DuckStation t
 - team-panels/: the four disc blocks holding all 14 team-name panels (Versus pre-game).
 - stadium-panels/: the 11 stadium titles, the shared info body (Lines / Center / Surface) and the natural-grass overlay (stadium select).
 
-All images are made from the dumps with tools/make_panel_art.py.
+- menus/: mode banners, buttons, pills, position badges and bench headers (main menu, Versus and lineup screens), in every palette the game draws them with.
+- match/: the match HUD labels, umpire calls, pitch names, play results and the team names of the pre-game scene.
+
+The panels are made from the dumps with tools/make_panel_art.py; menus/ and match/ are drawn from translations/pp95_graphics_en.toml with its --sheets mode (font: Arial Black, rendered only).

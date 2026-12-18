@@ -22,7 +22,7 @@ id = "slps-00016.english"
 [[feature]]
 id = "graphics"
 name = "English Graphics"
-description = "Replaces Japanese text baked into textures (stadium and team panels) with English artwork. Displayed with the OpenGL renderer; other renderers keep the original artwork."
+description = "Replaces Japanese text baked into textures (menus, team and stadium panels, match HUD) with English artwork. Displayed with the OpenGL renderer; other renderers keep the original artwork."
 group = "Translation"
 default_enabled = true
 

@@ -5,8 +5,9 @@ Usage: python tools/gen_player_names.py translations/pp95_players_en.toml OUT.in
 Each [[player]] entry gives the three glyph codes the game stores in the player
 record and the English name. Every distinct name is pre-rendered here into the
 game's name-box format: three 16x16 4bpp cells (48x16), index 1 for the face
-and index 2 for the outline, centred. The optional PREVIEW.png shows every name
-as it will appear (authoring aid; needs Pillow).
+and index 2 for the outline and its bottom-right shadow, centred. Letters are
+bold (2-pixel vertical stems) as far as the name's width allows. The optional
+PREVIEW.png shows every name as it will appear (authoring aid; needs Pillow).
 """
 import sys
 import tomllib
@@ -82,36 +83,78 @@ for line in _GLYPHS.strip().splitlines():
     FONT[ch] = rows
 SPACE = 2
 
+# Bold weights are made from the glyphs above by doubling stem columns. Columns
+# listed here replace the default (first and last); '' keeps the glyph as it is.
+_STEMS = {"I": "1", "T": "2", "Y": "2", "L": "0", "E": "0", "F": "0", "J": "3",
+          "i": "0", "l": "0", "j": "1", "t": "0", "r": "0", "f": "0", "k": "0",
+          ".": "0", "'": "0", "-": ""}
+
+
+def embolden(ch: str, columns: list[int]) -> list[str]:
+    """Double `columns`. A doubled blank beside a lit pixel is lit on the inner
+    side, so rounded corners stay one pixel."""
+    out = []
+    for row in FONT[ch]:
+        cells = ""
+        for i, p in enumerate(row):
+            if i not in columns:
+                cells += p
+            elif p == "#":
+                cells += "##"
+            elif i == 0 and row[1:2] == "#":
+                cells += ".#"
+            elif i == len(row) - 1 and i > 0 and row[i - 1] == "#":
+                cells += "#."
+            else:
+                cells += ".."
+        out.append(cells)
+    return out
+
+
+def weight(ch: str, level: int) -> list[str]:
+    """level 2: every stem doubled; 1: the left stem only; 0: as drawn."""
+    last = len(FONT[ch][0]) - 1
+    columns = [int(c) for c in _STEMS[ch]] if ch in _STEMS else sorted({0, last})
+    return embolden(ch, columns[:level])
+
+
+# (capitals, lower case), boldest first: the first that fits the box is used.
+WEIGHTS = [(2, 2), (2, 1), (1, 1), (2, 0), (1, 0), (0, 0)]
+
 
 def render(text: str):
     """48x16 grid of palette indices, or None when the name is too wide."""
     for c in text:
         if c != " " and c not in FONT:
             raise SystemExit(f"character {c!r} in {text!r} has no glyph")
-    width = sum(SPACE if c == " " else len(FONT[c][0]) for c in text) + len(text) - 1
-    if width > BOX_W - 2:            # keep a column for the outline on each side
+    for caps, lower in WEIGHTS:
+        glyphs = [None if c == " " else weight(c, lower if c.islower() else caps) for c in text]
+        width = sum(SPACE if g is None else len(g[0]) for g in glyphs) + len(text) - 1
+        if width <= BOX_W - 2:       # keep a column for the outline on each side
+            break
+    else:
         return None, width
     grid = [[0] * BOX_W for _ in range(BOX_H)]
     x = (BOX_W - width) // 2
-    for c in text:
-        if c == " ":
+    for rows in glyphs:
+        if rows is None:
             x += SPACE + 1
             continue
-        rows = FONT[c]
         for r, row in enumerate(rows):
             for i, p in enumerate(row):
                 if p == "#":
                     grid[TOP + r][x + i] = FACE
         x += len(rows[0]) + 1
+    # Outline on all eight sides, plus one pixel further down and right.
+    around = [(dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)] + [(2, 1), (1, 2), (2, 2)]
     for y in range(BOX_H):
         for x in range(BOX_W):
             if grid[y][x] != FACE:
                 continue
-            for dy in (-1, 0, 1):
-                for dx in (-1, 0, 1):
-                    yy, xx = y + dy, x + dx
-                    if 0 <= yy < BOX_H and 0 <= xx < BOX_W and grid[yy][xx] == 0:
-                        grid[yy][xx] = OUTLINE
+            for dy, dx in around:
+                yy, xx = y + dy, x + dx
+                if 0 <= yy < BOX_H and 0 <= xx < BOX_W and grid[yy][xx] == 0:
+                    grid[yy][xx] = OUTLINE
     return grid, width
 
 
