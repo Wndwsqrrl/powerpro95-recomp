@@ -3,3 +3,19 @@ project(PSXTitle C CXX)
 set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH "Shared engine")
 include("${PSXRECOMP_ROOT}/cmake/PsxTitle.cmake")
 psxrecomp_add_title()
+
+# English text table for src/pp95_text.c, generated from the translation file.
+set(_pp95_table_dir "${CMAKE_CURRENT_BINARY_DIR}/pp95_text")
+add_custom_command(
+    OUTPUT "${_pp95_table_dir}/pp95_text_table.inc"
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_text_table.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/translations/pp95_en.toml"
+            "${_pp95_table_dir}/pp95_text_table.inc"
+    DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_text_table.py"
+            "${CMAKE_CURRENT_SOURCE_DIR}/translations/pp95_en.toml"
+    COMMENT "Generating English text table")
+target_sources(psx-runtime PRIVATE "${_pp95_table_dir}/pp95_text_table.inc")
+set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/pp95_text.c" APPEND PROPERTY
+    OBJECT_DEPENDS "${_pp95_table_dir}/pp95_text_table.inc")
+set_property(SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/src/pp95_text.c" APPEND PROPERTY
+    INCLUDE_DIRECTORIES "${_pp95_table_dir}")

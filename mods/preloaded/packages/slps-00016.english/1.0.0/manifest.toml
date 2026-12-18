@@ -1,0 +1,20 @@
+format_version = 5
+id = "slps-00016.english"
+version = "1.0.0"
+name = "English Translation"
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLPS-00016"
+
+[[feature]]
+id = "text"
+name = "English Text"
+description = "Shows menu, team, stat and memory card text in English with a half-width font. Turn off for the original Japanese."
+group = "Translation"
+default_enabled = true
+
+[[plugin]]
+feature = "text"
+id = "slps-00016.english"

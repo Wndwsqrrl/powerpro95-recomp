@@ -1,0 +1,185 @@
+# English text for the "English Text" feature (src/pp95_text.c).
+#
+# Each [[text]] maps one exact Japanese string, as the game passes it to its
+# text renderers, to its English replacement. `jp` must match the game's bytes
+# exactly once encoded as Shift-JIS, including any half-width spaces. `en` is
+# printable ASCII drawn with the 8-pixel half-width font.
+#
+# `max` caps the English length in characters. The slot renderer (0x8004AFF4)
+# holds at most 20 half-width characters (160 pixels); the default cap is 20.
+#
+# tools/gen_text_table.py turns this file into the table compiled into the game.
+# Uses the [[text]] key so the engine's generic translator (which reads
+# [[entry]] tables in this folder) leaves it alone.
+
+# ---- Team full names (POWERFUL.EXE 0x80012344-0x800124A0) ----
+[[text]]
+jp = "日本ハムファイターズ"
+en = "Nippon-Ham Fighters"
+
+[[text]]
+jp = "近鉄バファローズ"
+en = "Kintetsu Buffaloes"
+
+[[text]]
+jp = "千葉ロッテマリーンズ"
+en = "Chiba Lotte Marines"
+
+[[text]]
+jp = "オリックスブルーウェーブ"
+en = "Orix BlueWave"
+
+[[text]]
+jp = "福岡ダイエーホークス"
+en = "Daiei Hawks"
+
+[[text]]
+jp = "西武ライオンズ"
+en = "Seibu Lions"
+
+[[text]]
+jp = "広島東洋カープ"
+en = "Hiroshima Carp"
+
+[[text]]
+jp = "阪神タイガース"
+en = "Hanshin Tigers"
+
+[[text]]
+jp = "横浜ベイスターズ"
+en = "Yokohama BayStars"
+
+[[text]]
+jp = "ヤクルトスワローズ"
+en = "Yakult Swallows"
+
+[[text]]
+jp = "中日ドラゴンズ"
+en = "Chunichi Dragons"
+
+[[text]]
+jp = "読売ジャイアンツ"
+en = "Yomiuri Giants"
+
+# ---- Team short names (0x80012520-0x800125A0) ----
+[[text]]
+jp = "バファローズ"
+en = "Buffaloes"
+
+[[text]]
+jp = "マリーンズ"
+en = "Marines"
+
+[[text]]
+jp = "ブルーウェーブ"
+en = "BlueWave"
+
+[[text]]
+jp = "ホークス"
+en = "Hawks"
+
+[[text]]
+jp = "ライオンズ"
+en = "Lions"
+
+[[text]]
+jp = "タイガース"
+en = "Tigers"
+
+[[text]]
+jp = "ベイスターズ"
+en = "BayStars"
+
+[[text]]
+jp = "スワローズ"
+en = "Swallows"
+
+[[text]]
+jp = "ドラゴンズ"
+en = "Dragons"
+
+[[text]]
+jp = "ジャイアンツ"
+en = "Giants"
+
+# ---- Pitching stat labels (0x8001244C-0x800124F0) ----
+[[text]]
+jp = " 暴  投 "
+en = "Wild Pt"
+
+[[text]]
+jp = "四 死 球"
+en = "BB+HBP"
+
+[[text]]
+jp = "奪 三 振"
+en = "Strikeout"
+
+[[text]]
+jp = " 失  点 "
+en = "Runs"
+
+[[text]]
+jp = "被本塁打"
+en = "HR Allwd"
+
+[[text]]
+jp = "被 安 打"
+en = "Hits"
+
+[[text]]
+jp = "セ ー ブ"
+en = "Saves"
+
+[[text]]
+jp = " 負  け "
+en = "Losses"
+
+[[text]]
+jp = " 勝  ち "
+en = "Wins"
+
+[[text]]
+jp = "防 御 率"
+en = "ERA"
+
+[[text]]
+jp = "対戦打者"
+en = "Batters"
+
+[[text]]
+jp = "投球回数"
+en = "Innings"
+
+[[text]]
+jp = "打者成績"
+en = "Batting"
+
+[[text]]
+jp = "投手成績"
+en = "Pitching"
+
+[[text]]
+jp = " 勝数ランキング "
+en = "Win Rankings"
+
+# ---- Memory card messages (0x80011198, 0x800111A4, 0x800BD830-0x800BD850) ----
+[[text]]
+jp = "カード"
+en = "Card"
+
+[[text]]
+jp = "または"
+en = "or"
+
+[[text]]
+jp = "データが"
+en = "data"
+
+[[text]]
+jp = "ありません"
+en = "not found"
+
+[[text]]
+jp = "クリア"
+en = "Clear"
