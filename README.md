@@ -30,7 +30,30 @@ Japanese on purpose.
 2. Choose your disc image (`.cue`) when the launcher asks.
 3. Set up controls and video in the launcher, then start the game.
 
-In the menus, Circle confirms and Cross goes back.
+The release also works with
+[RecompLauncher](https://recomplauncher.com): `recomplauncher.json` tells it how
+to check your disc, start the game and change its settings.
+
+## Controls & Controller Support
+
+Controllers work through SDL3: Xbox, PlayStation (DualShock and DualSense),
+Switch Pro, and other XInput or DirectInput gamepads. The game sees a standard
+PS1 Digital Controller. The keyboard works too.
+
+| PS1 button | Controller | Keyboard |
+| --- | --- | --- |
+| D-pad | D-pad or left stick | Arrow keys |
+| Cross | Bottom button (Xbox A) | X |
+| Circle | Right button (Xbox B) | S |
+| Square | Left button (Xbox X) | Z |
+| Triangle | Top button (Xbox Y) | A |
+| L1 / R1 | Shoulder buttons | Q / W |
+| L2 / R2 | Triggers | E / R |
+| Start | Start / Menu / Options / + | Enter |
+| Select | Back / View / Share / - | Right Shift |
+
+In the menus, Circle confirms and Cross goes back. Change any button or key in
+the launcher's controls settings.
 
 ## Disc image
 
@@ -64,6 +87,12 @@ python tools/build.py "disc/Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1).cue"
 
 The result is `build/release/PowerPro95.exe`. Use `--mode quick` for faster
 development builds, which go to `build/quick`.
+
+To pack the release build into a portable zip in `build/dist`:
+
+```powershell
+python tools/package_release.py --version 1.0.0
+```
 
 ## Editing the translation
 
