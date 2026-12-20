@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(PSXTitle C CXX)
+set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../psxrecomp" CACHE PATH "Shared engine")
+if(NOT RECOMP_UI_ROOT)
+    set(RECOMP_UI_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../recomp-ui" CACHE PATH "Shared interface" FORCE)
+endif()
+include("${PSXRECOMP_ROOT}/cmake/PsxTitle.cmake")
+psxrecomp_add_title()

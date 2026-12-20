@@ -6,7 +6,7 @@ and sets RETCOMM_TOOLCHAIN_DIR on every build, with no option to disable it.
 This wrapper removes only what a build added; entries that already existed
 before the build are kept.
 
-Usage: python tools/build.py ORIGINAL.cue [--mode release|debug|quick|qa]
+Usage: python tools/build.py ORIGINAL.cue [--mode release|debug|quick|qa] [--title kaimakuban]
 """
 import argparse
 from pathlib import Path
@@ -62,16 +62,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("disc", type=Path)
     parser.add_argument("--mode", default="release", choices=("quick", "release", "debug", "qa"))
+    parser.add_argument("--title", default="", help="folder of another version, e.g. kaimakuban")
     parser.add_argument("--cmake-arg", action="append", default=[],
                         help="extra CMake option, e.g. --cmake-arg=-DCMAKE_BUILD_TYPE=Release")
     args = parser.parse_args()
+    project = ROOT / args.title if args.title else ROOT
     windows = sys.platform == "win32"
     before = snapshot() if windows else None
     try:
         return subprocess.call([sys.executable, "-X", "utf8", str(ROOT / "psxrecomp/tools/title.py"), "build",
-                                "--project-root", str(ROOT), "--mode", args.mode,
+                                "--project-root", str(project), "--mode", args.mode,
                                 "--disc", str(args.disc.resolve()),
-                                *("--cmake-arg=" + a for a in args.cmake_arg)], cwd=ROOT)
+                                *("--cmake-arg=" + a for a in args.cmake_arg)], cwd=project)
     finally:
         if windows:
             clean(before)

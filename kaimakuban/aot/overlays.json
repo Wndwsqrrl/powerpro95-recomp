@@ -1,0 +1,53 @@
+{
+  "schema": "psxrecomp AOT methods v1",
+  "game_id": "SLPS-00067",
+  "disc_hashes": {
+    "sha256": "1accd1c517b950c99ef890d1e4bd0a926d75f1dfc89dbfa1da8a452b60ea59be"
+  },
+  "static_output": "build/generated/game/overlays_static.c",
+  "strict_bounds": true,
+  "expected_records": 1,
+  "generic_exclude_files": [
+    {
+      "files": [
+        "POWERFUL.EXE"
+      ],
+      "reason": "Whole second program, loaded by PSX.EXE through LoadExec; owned by the psx_exe image below."
+    }
+  ],
+  "checks": [
+    {
+      "method": "words",
+      "file": "PSX.EXE",
+      "file_offset": "0x800",
+      "base": "0x80010000",
+      "values": {
+        "0x80010E1C": "0x3C048001",
+        "0x80010E20": "0x24840000",
+        "0x80010E30": "0x0C00560A",
+        "0x80015828": "0x240A00A0",
+        "0x80015830": "0x24090051"
+      }
+    }
+  ],
+  "images": [
+    {
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "extents": [
+        {
+          "file": "POWERFUL.EXE",
+          "file_offset": "0x800",
+          "base": "0x80010000",
+          "load_addr": "0x80010000",
+          "address": "0x80010000",
+          "size": "0xBC800",
+          "sha256": "aa38a700df6d0e88bc42c57e61ea770cd23587c659c1d1822c315128171d8a73"
+        }
+      ],
+      "entries": [
+        "0x80012898"
+      ]
+    }
+  ]
+}

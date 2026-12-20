@@ -21,6 +21,15 @@ python tools/build.py "disc/Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1).cue"
 The result is `build/release/PowerPro95.exe`. Use `--mode quick` for faster
 development builds, which go to `build/quick`.
 
+*'95 Kaimakuban* (SLPS-00067) lives in `kaimakuban/` and shares the engine. Put its
+disc in `kaimakuban/disc/` and build it with:
+
+```powershell
+python tools/build.py "kaimakuban/disc/Jikkyou Powerful Pro Yakyuu '95 - Kaimakuban (Japan).cue" --title kaimakuban --mode release
+```
+
+The result is `kaimakuban/build/release/PowerPro95Kaimakuban.exe`. It is in Japanese for now.
+
 To pack the release build into a portable zip in `build/dist`:
 
 ```powershell
@@ -36,6 +45,7 @@ python tools/package_release.py --version 1.0.0
 | `mods/preloaded/` | The English package, with its artwork |
 | `game.toml`, `title.toml`, `seeds/`, `aot/` | How the disc is recompiled |
 | `assets/` | The program icon |
+| `kaimakuban/` | How *'95 Kaimakuban* is recompiled |
 | `tools/` | Build, packaging and translation tools |
 | `packaging/` | Files for release packages |
 | `recomplauncher.json` | Setup and settings for RecompLauncher |
