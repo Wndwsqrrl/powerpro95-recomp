@@ -11,7 +11,7 @@ OpenBIOS is built in, so no PlayStation BIOS image is needed.
 ## English translation
 
 The `slps-00016.english` package is bundled and on by default. Each half can
-be switched off under **Mods** in the launcher:
+be switched off (see [Settings](#settings)):
 
 | Feature | What it does |
 | --- | --- |
@@ -26,13 +26,30 @@ Japanese on purpose.
 
 ## Playing
 
-1. Start `PowerPro95.exe`.
-2. Choose your disc image (`.cue`) when the launcher asks.
-3. Set up controls and video in the launcher, then start the game.
+1. Download the release zip and extract all of it to a folder of its own.
+2. Start `PowerPro95.exe` and choose your disc image (`.cue`) when it asks.
 
-The release also works with
-[RecompLauncher](https://recomplauncher.com): `recomplauncher.json` tells it how
-to check your disc, start the game and change its settings.
+That is the whole setup. The disc is remembered, so from then on the game starts
+straight away. Memory cards are kept in the `saves` folder.
+
+### RecompLauncher
+
+The game also works with [RecompLauncher](https://recomplauncher.com), which
+checks your disc, starts the game and has all of its settings: English text and
+graphics, window, resolution, screen filter, volume and keyboard.
+
+### Settings
+
+Press F10 while playing for fullscreen, window size and volume.
+
+Without RecompLauncher, the other settings are in a separate window that opens
+only when you ask for it:
+
+```powershell
+.\PowerPro95.exe --launcher
+```
+
+English Text and English Graphics are under **Mods** there.
 
 ## Controls & Controller Support
 
@@ -52,8 +69,8 @@ PS1 Digital Controller. The keyboard works too.
 | Start | Start / Menu / Options / + | Enter |
 | Select | Back / View / Share / - | Right Shift |
 
-In the menus, Circle confirms and Cross goes back. Change any button or key in
-the launcher's controls settings.
+In the menus, Circle confirms and Cross goes back. Change keys in
+RecompLauncher, or keys and buttons in the [settings window](#settings).
 
 ## Disc image
 

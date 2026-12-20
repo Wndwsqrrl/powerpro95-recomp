@@ -42,6 +42,9 @@ overlay_cache = true
 # code in the boot program's range must be eligible for native overlays.
 overlay_region_floor = "0x10000"
 
+[launcher]
+open_at_start = false
+
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"

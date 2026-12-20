@@ -15,7 +15,7 @@
   ],
   "start": {
     "program": ["PowerPro95.exe"],
-    "args": ["--no-launcher", "--disc", "{input:game}"],
+    "args": ["--disc", "{input:game}"],
     "env": {"SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS": "0"}
   },
   "config": [
@@ -24,12 +24,26 @@
   ],
   "settings": [
     {
-      "id": "startup",
-      "label": "Play opens",
-      "group": "Game",
+      "id": "english_text",
+      "label": "English text",
+      "group": "English",
       "in": "args",
-      "help": "The game's own launcher has the English Text and English Graphics switches (under Mods) and controller mapping.",
-      "choices": [{"label": "The game", "args": []}, {"label": "The game's launcher", "args": ["--launcher"]}]
+      "help": "Menus, team names, stats, memory card messages and player names.",
+      "choices": [
+        {"label": "On", "args": ["--mod-feature", "slps-00016.english/text=on"]},
+        {"label": "Off", "args": ["--mod-feature", "slps-00016.english/text=off"]}
+      ]
+    },
+    {
+      "id": "english_graphics",
+      "label": "English graphics",
+      "group": "English",
+      "in": "args",
+      "help": "Words drawn into the artwork: menus, team and stadium panels, the match display.",
+      "choices": [
+        {"label": "On", "args": ["--mod-feature", "slps-00016.english/graphics=on"]},
+        {"label": "Off", "args": ["--mod-feature", "slps-00016.english/graphics=off"]}
+      ]
     },
     {
       "id": "window",

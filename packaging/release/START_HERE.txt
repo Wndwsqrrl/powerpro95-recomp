@@ -4,8 +4,12 @@ Launch PowerPro95 on Windows, or the AppImage on Linux, and choose your
 legally owned Jikkyou Powerful Pro Yakyuu '95 disc when prompted. No game disc or retail BIOS
 image is included. OpenBIOS is bundled.
 
-Use the launcher to configure controls and mods. Internal Resolution starts
-at 4x on a fresh profile; its 1x through 32x choices remain subject to your
-GPU's texture and memory limits. Existing saved choices remain yours.
+Extract the whole zip first. The disc is remembered, so after the first start
+the game opens straight away. Press F10 while playing for fullscreen, window
+size and volume. RecompLauncher (recomplauncher.com) has all the settings; so
+does the settings window that "PowerPro95 --launcher" opens.
+
+Internal Resolution starts at 4x on a fresh profile. Higher choices depend on
+your GPU's texture and memory limits. Existing saved choices remain yours.
 
 Keep your native memory cards and settings when updating the application.
