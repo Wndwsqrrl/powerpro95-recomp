@@ -6,5 +6,6 @@ English replacement artwork for the "English Graphics" feature, in DuckStation t
 - menus/: mode banners, buttons, pills, position badges and bench headers (main menu, Versus and lineup screens), in every palette the game draws them with.
 - match/: the match HUD labels, umpire calls, pitch names, play results and the team names of the pre-game scene.
 - substitutions/: the in-match time-out screens (pitching, fielding, pinch hitter and pinch runner).
+- frontend/: Sound Select, the Versus options, the pennant screens (settings, schedule, standings, rankings, player stats) and the pitcher and player lineup screens.
 
-The panels are made from the dumps with tools/make_panel_art.py; menus/, match/ and substitutions/ are drawn from translations/pp95_graphics_en.toml with its --sheets mode (font: Arial Black, rendered only).
+The panels are made from the dumps with tools/make_panel_art.py; menus/, match/, substitutions/ and frontend/ are drawn from translations/pp95_graphics_en.toml with its --sheets mode (font: Arial Black, rendered only).
