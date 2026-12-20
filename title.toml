@@ -1,6 +1,8 @@
 [title]
 name = "Jikkyou Powerful Pro Yakyuu '95"
 executable = "PowerPro95"
+# The program icon; psxrecomp.png beside it is the window icon.
+icon = "assets/psxrecomp.ico"
 
 [build]
 # Use the bundled open-source BIOS only; no retail BIOS dump is needed.

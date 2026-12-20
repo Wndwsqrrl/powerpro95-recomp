@@ -35,6 +35,7 @@ python tools/package_release.py --version 1.0.0
 | `translations/` | The translated text, names and artwork layout |
 | `mods/preloaded/` | The English package, with its artwork |
 | `game.toml`, `title.toml`, `seeds/`, `aot/` | How the disc is recompiled |
+| `assets/` | The program icon |
 | `tools/` | Build, packaging and translation tools |
 | `packaging/` | Files for release packages |
 | `recomplauncher.json` | Setup and settings for RecompLauncher |

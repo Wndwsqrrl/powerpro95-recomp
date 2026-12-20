@@ -27,7 +27,7 @@ files = ["README.md"]
 
 [linux]
 desktop_file = "packaging/linux/PowerPro95.desktop"
-icon = "psxrecomp/assets/psxrecomp.png"
+icon = "assets/psxrecomp.png"
 payload_dir = "PowerPro95"
 env_prefix = "PSX_POWERPRO95"
 
