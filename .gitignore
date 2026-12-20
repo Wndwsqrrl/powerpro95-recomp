@@ -8,3 +8,9 @@ __pycache__/
 *.cue
 *.iso
 *.7z
+*.img
+*.chd
+*.mcd
+dist/
+build-package/
+HANDOFF.md
