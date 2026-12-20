@@ -1,61 +1,61 @@
-# Jikkyou Powerful Pro Yakyuu '95 Recompiled
+# Power Pro '95 Recomp
 
-A native PC port of *Jikkyou Powerful Pro Yakyuu '95* (PlayStation, Japan,
-Rev 1, SLPS-00016), made by static recompilation with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp). It includes an
-optional English translation.
+[![Download](https://img.shields.io/github/v/release/Wndwsqrrl/powerpro95-recomp?include_prereleases&style=for-the-badge&label=Download&logo=windows&logoColor=white&color=C8202C&labelColor=0B2038)](https://github.com/Wndwsqrrl/powerpro95-recomp/releases/latest) [![Total downloads](https://img.shields.io/github/downloads/Wndwsqrrl/powerpro95-recomp/total?style=for-the-badge&label=downloads&color=E0B14F&labelColor=0B2038)](https://github.com/Wndwsqrrl/powerpro95-recomp/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-3A8763?style=for-the-badge&labelColor=0B2038)](LICENSE) [![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-245A91?style=for-the-badge&labelColor=0B2038)](docs/getting-started.md)
 
-No game data is included. You need your own copy of the original disc.
-OpenBIOS is built in, so no PlayStation BIOS image is needed.
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
-## English translation
+A native Windows port of **Jikkyou Powerful Pro Yakyuu '95** (実況パワフルプロ野球'95) for PlayStation, made by static recompilation with [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp), with an English translation you can switch off.
 
-The `slps-00016.english` package is bundled and on by default. Each half can
-be switched off (see [Settings](#settings)):
+**Windows x64 · OpenGL · English / 日本語 · No BIOS needed**
 
-| Feature | What it does |
-| --- | --- |
-| English Text | Menu, team, stat, memory card and scenario text, and player names |
-| English Graphics | Text baked into artwork: menus, team and stadium panels, match HUD, pennant and scenario screens |
+<p align="center">
+  <img src="docs/images/batting.png" alt="Nomura of the Hiroshima Carp takes a slider for a strike, with the English match display" width="720">
+</p>
 
-English Graphics needs the OpenGL renderer, which is the default. Other
-renderers show the original artwork.
+<p align="center"><em>Hiroshima vs. Kintetsu at Fujiidera Stadium, with English text and graphics.</em></p>
 
-The title logo, menu wallpaper, team flags and stadium adverts stay in
-Japanese on purpose.
+[Releases](https://github.com/Wndwsqrrl/powerpro95-recomp/releases) · [Getting started](docs/getting-started.md) · [Known issues](docs/known-issues.md) · [Build from source](docs/building.md) · [Report an issue](https://github.com/Wndwsqrrl/powerpro95-recomp/issues)
 
-## Playing
+## A look inside
 
-1. Download the release zip and extract all of it to a folder of its own.
-2. Start `PowerPro95.exe` and choose your disc image (`.cue`) when it asks.
+| Choose your mode | Set your lineup |
+| :---: | :---: |
+| [![English main menu](docs/images/main-menu.png)](docs/images/main-menu.png) | [![Hiroshima lineup with English names and positions](docs/images/lineup.png)](docs/images/lineup.png) |
+| Versus, Pennant, Scenario and Sound | Batting order, bench and bullpen |
 
-That is the whole setup. The disc is remembered, so from then on the game starts
-straight away. Memory cards are kept in the `saves` folder.
+| Pick the matchup | Take on a scenario |
+| :---: | :---: |
+| [![Hiroshima Carp against Kintetsu Buffaloes](docs/images/matchup.png)](docs/images/matchup.png) | [![Scenario select with the Walk-Off Homer! scenario](docs/images/scenario-select.png)](docs/images/scenario-select.png) |
+| All 12 clubs of the 1994 season, plus two all-star teams | 12 situations to turn around |
 
-### RecompLauncher
+[View more gameplay and menus](docs/screenshots.md).
 
-The game also works with [RecompLauncher](https://recomplauncher.com), which
-checks your disc, starts the game and has all of its settings: English text and
-graphics, window, resolution, screen filter, volume and keyboard.
+## What this project includes
 
-### Settings
+- The game running as a native Windows program, drawn at 4x resolution by default.
+- English menus, team names, stats, memory card messages, match display and player names.
+- The original Japanese title logo, menu wallpaper, team flags and stadium adverts, kept on purpose.
+- Keyboard and controller support for Xbox, PlayStation, Switch Pro and other gamepads.
+- Save states, fast forward, an optional CRT filter and fullscreen.
 
-Press F10 while playing for fullscreen, window size and volume.
+| English | Original Japanese |
+| :---: | :---: |
+| ![Main menu in English](docs/images/main-menu.png) | ![Main menu in Japanese](docs/images/main-menu-japanese.png) |
 
-Without RecompLauncher, the other settings are in a separate window that opens
-only when you ask for it:
+English text and English graphics can be turned on or off separately. See [the translation](docs/translation.md).
 
-```powershell
-.\PowerPro95.exe --launcher
-```
+## Quick start
 
-English Text and English Graphics are under **Mods** there.
+You need your own copy of the **Japanese PlayStation disc** (SLPS-00016, Rev 1) as a `.cue` and `.bin`. No game data is included here or in the downloads.
 
-## Controls & Controller Support
+1. Download the zip from [Releases](https://github.com/Wndwsqrrl/powerpro95-recomp/releases) and extract all of it to a folder of its own.
+2. Start **PowerPro95.exe** and choose your `.cue` file when it asks.
 
-Controllers work through SDL3: Xbox, PlayStation (DualShock and DualSense),
-Switch Pro, and other XInput or DirectInput gamepads. The game sees a standard
-PS1 Digital Controller. The keyboard works too.
+That is the whole setup. The disc is remembered, so from then on the game starts straight away.
+
+Using [RecompLauncher](https://recomplauncher.com)? It checks your disc, starts the game and has all the settings: English on or off, window, resolution, screen filter, volume and keyboard.
+
+## Controls
 
 | PS1 button | Controller | Keyboard |
 | --- | --- | --- |
@@ -69,68 +69,28 @@ PS1 Digital Controller. The keyboard works too.
 | Start | Start / Menu / Options / + | Enter |
 | Select | Back / View / Share / - | Right Shift |
 
-In the menus, Circle confirms and Cross goes back. Change keys in
-RecompLauncher, or keys and buttons in the [settings window](#settings).
+In the menus, **Circle confirms** and **Cross goes back**, as on Japanese consoles. Press **F10** while playing for fullscreen, window size and volume. [More keys and settings](docs/getting-started.md#settings).
 
-## Disc image
+## Supported game version
 
-Use a `.cue`/`.bin` dump of the Japanese Rev 1 disc. The data track must match:
-
-| | |
+| Field | Supported value |
 | --- | --- |
-| Size | 146,409,648 bytes |
+| Platform / region | PlayStation / Japan |
+| Serial | SLPS-00016 (Rev 1) |
+| Data track size | 146,409,648 bytes |
 | MD5 | `5ccb0070440fc50c618b26c3c53cd3b5` |
 | SHA-1 | `6e6d26fb587c79a70867f67e3454009545f7d1c0` |
 
-For building, put it in `disc/`, which Git ignores.
+Other versions of the disc are not supported.
 
-## Building on Windows
+## Help improve the port
 
-You need Git, Python 3, CMake 3.20 or later, Ninja and a C/C++ compiler.
-psxrecomp's [build requirements](https://github.com/RetroPortingToolKit/psxrecomp#build-requirements)
-describe a ready-made toolchain.
+For a crash or gameplay problem, [open an issue](https://github.com/Wndwsqrrl/powerpro95-recomp/issues) with the release version, the mode and what you did. For a translation problem, add a screenshot and say where it appears. Please do not attach disc images or BIOS files.
 
-Get the source with its submodules. From a clone of this repository:
+## Acknowledgements
 
-```powershell
-git submodule update --init --recursive
-```
+Built on [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) and [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui), with [OpenBIOS](https://github.com/grumpycoders/pcsx-redux) and [SDL3](https://www.libsdl.org).
 
-Build (the code is generated from your disc):
+## Notices
 
-```powershell
-python tools/build.py "disc/Jikkyou Powerful Pro Yakyuu '95 (Japan) (Rev 1).cue" --mode release
-```
-
-The result is `build/release/PowerPro95.exe`. Use `--mode quick` for faster
-development builds, which go to `build/quick`.
-
-To pack the release build into a portable zip in `build/dist`:
-
-```powershell
-python tools/package_release.py --version 1.0.0
-```
-
-## Editing the translation
-
-| File | Contents |
-| --- | --- |
-| `translations/pp95_en.toml` | Text strings |
-| `translations/pp95_players_en.toml` | Player names |
-| `translations/pp95_graphics_en.toml` | Layout of the English menu, match and scenario artwork |
-
-Text and name changes need a rebuild. To redraw the artwork (needs Pillow):
-
-```powershell
-python tools/make_panel_art.py --sheets translations/pp95_graphics_en.toml OUTDIR C:/Windows/Fonts/ariblk.ttf
-```
-
-Then copy the folders in `OUTDIR` into
-`mods/preloaded/packages/slps-00016.english/1.0.0/textures/replacements/` and
-rebuild.
-
-## Legal
-
-This is an unofficial fan project, not affiliated with or endorsed by Konami.
-The game and its trademarks belong to their owners. Do not share disc images
-or builds that contain game data.
+This is an unofficial fan project, unaffiliated with KONAMI or the game's rights holders. The code in this repository is under the [MIT License](LICENSE). psxrecomp has its own [noncommercial license](https://github.com/RetroPortingToolKit/psxrecomp/blob/master/LICENSE), which also covers the built program. See [NOTICES](NOTICES.md).

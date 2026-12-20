@@ -28,7 +28,8 @@ ENGLISH = "mods/bundled/slps-00016.english"
 RUNTIME_FILES = (EXE, "PowerPro95.execution.json", "game.toml", "psx_game_version.txt",
                  "bios/openbios.bin", "bios/OpenBIOS.LICENSE")
 RUNTIME_TREES = ("assets", "mods/bundled")
-PROJECT_FILES = ("README.md", "recomplauncher.json")
+PROJECT_FILES = {"README.md": "docs/release-README.md", "recomplauncher.json": "recomplauncher.json",
+                 "LICENSE": "LICENSE", "NOTICES.md": "NOTICES.md"}
 FORBIDDEN = re.compile(
     r"(^|/)(saves|disc|cache|diagnostics|overlay_captures[^/]*|settings\.toml|state\.toml|keybinds\.ini|input\.ini"
     r"|disc\.cfg|HANDOFF\.md)(/|$)|\.(pdb|map|log|cue|iso|img|chd|mcd|mcr|pst|7z|c|cpp|o|a)$", re.I)
@@ -130,8 +131,8 @@ def main():
         copy(BUILD / name, stage / name)
     for tree in RUNTIME_TREES:
         shutil.copytree(BUILD / tree, stage / tree)
-    for name in PROJECT_FILES:
-        copy(ROOT / name, stage / name)
+    for name, source in PROJECT_FILES.items():
+        copy(ROOT / source, stage / name)
     subprocess.run([sys.executable, str(ENGINE / "tools/mod_channel_filter.py"), str(stage / "mods/bundled"), "--quiet"],
                    check=True)
     stage_licenses(stage)
