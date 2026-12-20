@@ -187,3 +187,53 @@ en = "Clear"
 [[text]]
 jp = "／"
 en = "/"
+
+# ---- Scenario titles (table at 0x8013077C, 12 records of 26 bytes) ----
+# The game passes all ten cells, so each title is padded with full-width spaces.
+[[text]]
+jp = "再逆転　　　　　　　"
+en = "Comeback Again"
+
+[[text]]
+jp = "重い一球　　　　　　"
+en = "The Crucial Pitch"
+
+[[text]]
+jp = "快投　２７人斬り！　"
+en = "27 Up, 27 Down!"
+
+[[text]]
+jp = "ミスター火曜日　　　"
+en = "Mr. Tuesday"
+
+[[text]]
+jp = "５時間４２分の死闘　"
+en = "A 5h 42m Marathon"
+
+[[text]]
+jp = "横浜打線を黙らせろ！"
+en = "Silence Yokohama!"
+
+[[text]]
+jp = "リリーフを打ち崩せ！"
+en = "Crush the Bullpen!"
+
+[[text]]
+jp = "開幕！魔の９回裏　　"
+en = "Opener: Cursed 9th!"
+
+[[text]]
+jp = "熱パ首位攻防　　　　"
+en = "Pacific Showdown"
+
+[[text]]
+jp = "タカ打線を抑えろ　　"
+en = "Contain the Hawks"
+
+[[text]]
+jp = "速球王を攻略せよ　　"
+en = "Beat the Fireballer"
+
+[[text]]
+jp = "一発！サヨナラ　　　"
+en = "Walk-Off Homer!"

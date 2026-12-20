@@ -117,7 +117,7 @@ def draw_band(img: Image.Image, spec: dict, font_path: str) -> None:
 # ---- sheets: banners, buttons, badges and match labels ---------------------
 #
 # A sheet is drawn as an "L" image of palette indices at SCALE times the native
-# size. Shapes (bevel, pill, badge, fill) come first, then labels.
+# size. Shapes (bevel, pill, badge, ring, fill) come first, then labels.
 
 def shifted(mask: Image.Image, dx: int, dy: int) -> Image.Image:
     out = Image.new("L", mask.size, 0)
@@ -144,6 +144,13 @@ def draw_shape(img: Image.Image, origin: tuple, shape: dict) -> None:
     kind = shape["kind"]
     if kind == "fill":
         d.rectangle([x0, y0, x1 - 1, y1 - 1], fill=shape["tone"])
+        return
+    if kind == "ring":
+        # `tones` are [edge, line]: a one-pixel line between two edge lines.
+        edge, line = shape["tones"]
+        for inset, tone in ((0, edge), (1, line), (2, edge)):
+            k = inset * SCALE
+            d.ellipse([x0 + k, y0 + k, x1 - 1 - k, y1 - 1 - k], outline=tone, width=SCALE)
         return
     hi, fill, shade, edge = shape["tones"]
     if kind == "bevel":
