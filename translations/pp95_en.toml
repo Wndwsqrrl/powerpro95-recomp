@@ -237,3 +237,167 @@ en = "Beat the Fireballer"
 [[text]]
 jp = "一発！サヨナラ　　　"
 en = "Walk-Off Homer!"
+
+# ---- Ranking titles (both games) ----
+[[text]]
+jp = "防御率ランキング"
+en = "ERA Rankings"
+
+[[text]]
+jp = "本塁打ランキング"
+en = "HR Rankings"
+
+[[text]]
+jp = " 打点ランキング "
+en = "RBI Rankings"
+
+[[text]]
+jp = " 打率ランキング "
+en = "Avg Rankings"
+
+# ---- After a short pennant (both games) ----
+[[text]]
+jp = "つぎは１３０試合に"
+en = "Next: take on the"
+
+[[text]]
+jp = "挑戦だ！"
+en = "130 games!"
+
+# ---- '95 Kaimakuban memory card messages (0x80010C58-0x80010CF8) ----
+# Read as "Card / Format needed", "Format now? / Press START / to confirm".
+[[text]]
+jp = "フォーマット中"
+en = "Formatting"
+
+[[text]]
+jp = "カード検索中"
+en = "Reading card"
+
+[[text]]
+jp = "カードが"
+en = "Card"
+
+[[text]]
+jp = "該当する"
+en = "Matching"
+
+[[text]]
+jp = "フォーマット"
+en = "Format"
+
+[[text]]
+jp = "されてません"
+en = "needed"
+
+[[text]]
+jp = "する時は"
+en = "now?"
+
+[[text]]
+jp = "スタートボタンを"
+en = "Press START"
+
+[[text]]
+jp = "押してください"
+en = "to confirm"
+
+[[text]]
+jp = "異常です"
+en = "error"
+
+# ---- '95 Kaimakuban scenario titles (12 records of 26 bytes) ----
+# "Crush the Bullpen!" above is shared with '95.
+[[text]]
+jp = "魔の一球！危険球退場"
+en = "Beanball Ejection!"
+
+[[text]]
+jp = "一球で敗戦投手　　　"
+en = "One-Pitch Loser"
+
+[[text]]
+jp = "明暗　火消し対決！　"
+en = "Fireman Showdown!"
+
+[[text]]
+jp = "ピンチ！　９回の猛攻"
+en = "Jam! 9th Inning Rush"
+
+[[text]]
+jp = "打って打って突き放せ"
+en = "Hit, Hit & Pull Away"
+
+[[text]]
+jp = "開幕！　大乱打戦　　"
+en = "Opener: Slugfest!"
+
+[[text]]
+jp = "四番の意地　　　　　"
+en = "Cleanup's Pride"
+
+[[text]]
+jp = "記録達成を阻止せよ！"
+en = "Stop the Record!"
+
+[[text]]
+jp = "劇的！　逆転劇　　　"
+en = "Dramatic Comeback!"
+
+[[text]]
+jp = "対決！　剛球王　　　"
+en = "Duel: Fireball King"
+
+[[text]]
+jp = "東京ドームの悪夢　　"
+en = "Tokyo Dome Nightmare"
+
+# ---- Save slot labels (0x800B4C58; the game swaps the last letter for the
+# level: normal, easy or hard) ----
+[[text]]
+jp = "シナリオＡ"
+en = "Scenario A"
+
+[[text]]
+jp = "シナリオ普"
+en = "Scenario N"
+
+[[text]]
+jp = "シナリオ易"
+en = "Scenario E"
+
+[[text]]
+jp = "シナリオ難"
+en = "Scenario H"
+
+[[text]]
+jp = "ペナントＡ"
+en = "Pennant A"
+
+[[text]]
+jp = "ペナント普"
+en = "Pennant N"
+
+[[text]]
+jp = "ペナント易"
+en = "Pennant E"
+
+[[text]]
+jp = "ペナント難"
+en = "Pennant H"
+
+[[text]]
+jp = "シリーズＡ"
+en = "Series A"
+
+[[text]]
+jp = "シリーズ普"
+en = "Series N"
+
+[[text]]
+jp = "シリーズ易"
+en = "Series E"
+
+[[text]]
+jp = "シリーズ難"
+en = "Series H"

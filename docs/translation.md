@@ -18,11 +18,14 @@ The title logo, menu wallpaper, team flags and stadium adverts stay in Japanese 
 | `translations/pp95_en.toml` | Text strings |
 | `translations/pp95_players_en.toml` | Player names |
 | `translations/pp95_graphics_en.toml` | Layout of the English menu, match and scenario artwork |
+| `translations/pp95k_players_en.toml` | Player names in *'95 Kaimakuban* |
+| `translations/pp95k_graphics_en.toml` | Artwork *'95 Kaimakuban* added or redrew; it builds on the '95 layout |
 
 Text and name changes need a rebuild. To redraw the artwork (needs Pillow):
 
 ```powershell
 python tools/make_panel_art.py --sheets translations/pp95_graphics_en.toml OUTDIR C:/Windows/Fonts/ariblk.ttf
+python tools/make_panel_art.py --sheets translations/pp95k_graphics_en.toml OUTDIR C:/Windows/Fonts/ariblk.ttf
 ```
 
 Then copy the folders in `OUTDIR` into

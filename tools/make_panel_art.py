@@ -241,8 +241,49 @@ def draw_label(img: Image.Image, origin: tuple, label: dict, style: dict, inks: 
             img.paste(inks["high"], (0, 0), top)
 
 
-def make_sheets(layout_path: str, outdir: str, font_path: str) -> int:
+def load_layout(layout_path: str) -> dict:
+    """Read a layout. `base` names another layout whose styles, inks and palettes
+    it extends, and whose sheets it can redraw for another game's textures:
+
+      [[reuse]]
+      from = "<texture hash in the base layout>"
+      hash = "<texture hash in this game>"
+      skip = ["sheet id", ...]             # optional
+      only = ["sheet id", ...]             # optional
+      swap = { orange = "menu_orange" }    # optional: draw just these palettes
+    """
     layout = tomllib.loads(Path(layout_path).read_text(encoding="utf-8"))
+    if "base" not in layout:
+        return layout
+    base = load_layout(str(Path(layout_path).parent / layout["base"]))
+    for table in ("style", "ink", "palette"):
+        layout[table] = dict(base[table], **layout.get(table, {}))
+    sheets = []
+    for reuse in layout.get("reuse", []):
+        swap, count = reuse.get("swap"), len(sheets)
+        for sheet in base["sheet"]:
+            if sheet["hash"] != reuse["from"] or sheet["id"] in reuse.get("skip", []):
+                continue
+            if "only" in reuse and sheet["id"] not in reuse["only"]:
+                continue
+            names = sheet["palettes"] if swap is None else [swap[n] for n in sheet["palettes"] if n in swap]
+            sheets.append(dict(sheet, hash=reuse["hash"], palettes=names))
+        if len(sheets) == count:
+            raise SystemExit(f"nothing to reuse from {reuse['from']}")
+    layout["sheet"] = sheets + layout.get("sheet", [])
+    if "folder" in layout:
+        layout["sheet"] = [dict(s, folder=layout["folder"]) for s in layout["sheet"]]
+    return layout
+
+
+def colour(text: str) -> tuple:
+    """RRGGBB, or RRGGBBAA for a colour the game draws half transparent."""
+    value = tuple(bytes.fromhex(text))
+    return value if len(value) == 4 else value + (255,)
+
+
+def make_sheets(layout_path: str, outdir: str, font_path: str) -> int:
+    layout = load_layout(layout_path)
     palettes, styles, count = layout["palette"], layout["style"], 0
     for sheet in layout["sheet"]:
         x, y, w, h = sheet["rect"]
@@ -254,7 +295,7 @@ def make_sheets(layout_path: str, outdir: str, font_path: str) -> int:
             for label in sheet.get("label", []):
                 inks = dict(pal.get("ink", {}), **layout["ink"].get(label.get("ink", ""), {}))
                 draw_label(img, (x, y), label, styles[label["style"]], inks, font_path)
-            colours = {int(k): tuple(bytes.fromhex(v)) + (255,) for k, v in pal["colours"].items()}
+            colours = {int(k): colour(v) for k, v in pal["colours"].items()}
             colours.setdefault(0, (0, 0, 0, 0))
             used = {v for _, v in img.getcolors(256)}
             if used - colours.keys():

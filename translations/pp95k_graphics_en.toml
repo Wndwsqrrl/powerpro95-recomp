@@ -1,0 +1,1230 @@
+# Layout of the English labels for '95 Kaimakuban (SLPS-00067), drawn by
+#   python tools/make_panel_art.py --sheets translations/pp95k_graphics_en.toml OUTDIR FONT.ttf
+#
+# Styles, inks, palettes and most sheets come from the '95 layout. A [[reuse]]
+# redraws the '95 sheets of one texture under the hash Kaimakuban gives it;
+# the [[sheet]] tables below are the art Kaimakuban added or redrew.
+
+base = "pp95_graphics_en.toml"
+folder = "kaimakuban"
+
+# The menus draw their banners half transparent, with palettes of their own.
+[palette.menu_orange]
+hash = "CBE92E1A1CF9F024"
+range = [0, 15]
+ink = { face = [6, 5, 4, 9], high = 1, low = 8, outline = 7, shadow = [12, 13] }
+colours = { 1 = "FFFFFF", 2 = "4A0800", 3 = "AD1900", 4 = "FF5200", 5 = "FF8C10", 6 = "FFBD29", 7 = "420000", 8 = "B50000", 9 = "FF2100", 10 = "FF4210", 11 = "FF6319", 12 = "190842", 13 = "3A21848F", 14 = "7363C58F", 15 = "CECEFF8F" }
+
+[palette.menu_indigo]
+hash = "AC93D3A9387EC996"
+range = [0, 15]
+ink = { face = [15, 11, 11, 10], high = 1, low = 9, outline = 7, shadow = [12, 13] }
+colours = { 1 = "FFFFFF", 2 = "190842", 3 = "3A2184", 4 = "523A94", 5 = "7363C5", 6 = "ADADE6", 7 = "190842", 8 = "3A2184", 9 = "523A94", 10 = "7363C5", 11 = "ADADE6", 12 = "190842", 13 = "3A21848F", 14 = "7363C58F", 15 = "CECEFF8F" }
+
+# White text with a dark outline: Camp mode and the match hints.
+[palette.caption]
+hash = "7B28CF4551FA1B6A"
+range = [0, 2]
+ink = { face = [1], outline = 2 }
+colours = { 1 = "FFFFFF", 2 = "080808" }
+
+# Fielding positions, coloured by how well the player knows them.
+[palette.position]
+hash = "939F2E55554F173D"
+range = [0, 15]
+ink = { face = [1], outline = 2 }
+colours = { 1 = "FFFFFF", 2 = "080808", 3 = "005208", 4 = "10CE21", 5 = "5AFF6B", 6 = "195AB5", 7 = "3194E6", 8 = "63D6FF", 9 = "941908", 10 = "FF1000", 11 = "FF7BB5", 12 = "FF9C19", 13 = "E6DE00", 14 = "FFFF6B", 15 = "BDBDBD" }
+
+# The controller diagrams.
+[palette.controller]
+hash = "7701AE17F8E17CD7"
+range = [0, 15]
+ink = { face = [2], outline = 13 }
+colours = { 1 = "F7F7F7", 2 = "424242", 3 = "CECECE", 4 = "4AA5FF", 5 = "A5A5A5", 6 = "636363", 7 = "080808", 8 = "00AD21", 9 = "EF6BEF", 10 = "FF0000", 11 = "0031FF", 12 = "9CF7B5", 13 = "52CE7B", 14 = "FFA521", 15 = "FFFF00" }
+
+[ink]
+relay = { face = [2], outline = 15 }
+section = { face = [1], outline = 2 }
+cancel = { face = [9], outline = 1 }
+decide = { face = [11], outline = 1 }
+cursor = { face = [1], outline = 12 }
+
+[style]
+small = { outline = 3, tracking = 0.05, line_gap = 2 }
+
+[[reuse]]
+from = "B62BBC0D897E17B7"
+hash = "CE16CD3FCC859D0C"
+only = ["team select", "starting lineup"]
+
+[[reuse]]
+from = "165447076F2FA02F"
+hash = "165447076F2FA02F"
+swap = { orange = "menu_orange", indigo = "menu_indigo" }
+
+[[reuse]]
+from = "9B56358D79F38C10"
+hash = "9B56358D79F38C10"
+swap = { orange = "menu_orange", indigo = "menu_indigo" }
+
+[[reuse]]
+from = "1B9CE4775D31C4E3"
+hash = "1B9CE4775D31C4E3"
+swap = { orange = "menu_orange", indigo = "menu_indigo" }
+
+[[reuse]]
+from = "A2F982B439A3BBB3"
+hash = "A2F982B439A3BBB3"
+swap = { orange = "menu_orange", indigo = "menu_indigo" }
+
+[[reuse]]
+from = "DFA3FF803C6D5576"
+hash = "DFA3FF803C6D5576"
+swap = { orange = "menu_orange", indigo = "menu_indigo" }
+
+[[reuse]]
+from = "2B23B5905B2F517A"
+hash = "77E658F1BDB8B1DA"
+
+[[reuse]]
+from = "2B23B5905B2F517A"
+hash = "77E658F1BDB8B1DA"
+swap = { orange = "menu_orange", indigo = "menu_indigo" }
+skip = ["scenario select"]
+
+[[reuse]]
+from = "FD95851E54169790"
+hash = "F7607C407ABCADAC"
+skip = ["play results", "outfield shifts"]
+
+[[reuse]]
+from = "FD95851E54169790"
+hash = "F7607C407ABCADAC"
+only = ["home runs", "average and draw"]
+swap = { result = "caption" }
+
+[[reuse]]
+from = "04AE0ED9BCD5EC7A"
+hash = "CD1739BC02D2252C"
+
+[[reuse]]
+from = "7C43DB508CAED5EB"
+hash = "31E130BD5E270A54"
+
+[[reuse]]
+from = "592A8A6541B3794C"
+hash = "8FEBAED2ED9F90F5"
+
+[[reuse]]
+from = "DCD2EA282800247E"
+hash = "CF41D9B6E15AAEFC"
+skip = ["batting"]
+
+[[reuse]]
+from = "61BFC033C57B264A"
+hash = "118EA4CF0E0E4EEF"
+skip = ["lineup batting"]
+
+[[reuse]]
+from = "F19FCAAFE6A35EFC"
+hash = "36B3C97D1F7F92A0"
+
+[[reuse]]
+from = "0AFD02559E55C5A5"
+hash = "C0D926A2A9951FBD"
+skip = ["replayed game"]
+
+[[reuse]]
+from = "50B2E1D0250C123D"
+hash = "77825B201445C883"
+
+[[reuse]]
+from = "840552FBE25E5922"
+hash = "5E1D844949183D7A"
+
+[[reuse]]
+from = "840552FBE25E5922"
+hash = "5E1D844949183D7A"
+only = ["lineup repertoire, left", "lineup repertoire, right"]
+swap = { bench = "menu_orange" }
+
+[[reuse]]
+from = "FBAE1A4D83A87E9F"
+hash = "3061DDA3C2585571"
+
+# ---- menus ----
+
+[[sheet]]
+id = "versus mode"
+hash = "955F35BC4B7578B4"
+rect = [8, 0, 120, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "VERSUS MODE", box = [15, 7, 108, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "camp mode"
+hash = "955F35BC4B7578B4"
+rect = [8, 32, 120, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "CAMP MODE", box = [18, 39, 102, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "controller"
+hash = "955F35BC4B7578B4"
+rect = [16, 64, 112, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "CONTROLLER", box = [20, 71, 103, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "sound select"
+hash = "955F35BC4B7578B4"
+rect = [16, 96, 112, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "SOUND SELECT", box = [19, 103, 105, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "pennant mode"
+hash = "B5EEB11841A09AEF"
+rect = [16, 0, 112, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "PENNANT MODE", box = [19, 7, 105, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "scenario mode"
+hash = "B5EEB11841A09AEF"
+rect = [16, 32, 112, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "SCENARIO MODE", box = [19, 39, 105, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "one player versus"
+hash = "B5EEB11841A09AEF"
+rect = [0, 64, 56, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "PLAY\nTHE COM!", box = [2, 67, 49, 24], style = "banner" },
+]
+
+[[sheet]]
+id = "two player versus"
+hash = "B5EEB11841A09AEF"
+rect = [56, 64, 56, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "2 PLAYER\nVERSUS!!", box = [58, 67, 49, 24], style = "banner" },
+]
+
+[[sheet]]
+id = "watch a game"
+hash = "CE16CD3FCC859D0C"
+rect = [0, 0, 56, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "WATCH\nA GAME", box = [3, 3, 46, 24], style = "banner" },
+]
+
+[[sheet]]
+id = "option menu"
+hash = "CE16CD3FCC859D0C"
+rect = [56, 0, 56, 32]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "OPTIONS\nMENU", box = [59, 3, 46, 24], style = "banner" },
+]
+
+[[sheet]]
+id = "versus"
+hash = "CE16CD3FCC859D0C"
+rect = [64, 96, 32, 32]
+palettes = ["menu_orange"]
+shape = [
+    { kind = "pill", box = [67, 99, 26, 26], tones = [15, 14, 13, 12] },
+]
+label = [
+    { text = "VS", box = [71, 106, 16, 11], style = "button" },
+]
+
+# ---- Camp mode ----
+
+[[sheet]]
+id = "batting drill"
+hash = "1846F30361D1B71A"
+rect = [40, 64, 40, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "BAT", box = [42, 68, 34, 14], style = "banner" },
+]
+
+[[sheet]]
+id = "pitching drill"
+hash = "1846F30361D1B71A"
+rect = [80, 64, 40, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "PITCH", box = [82, 68, 34, 14], style = "banner" },
+]
+
+[[sheet]]
+id = "fielding drill"
+hash = "1846F30361D1B71A"
+rect = [40, 88, 40, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "FIELD", box = [42, 92, 34, 14], style = "banner" },
+]
+
+[[sheet]]
+id = "running drill"
+hash = "1846F30361D1B71A"
+rect = [80, 88, 40, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "RUN", box = [82, 92, 34, 14], style = "banner" },
+]
+
+[[sheet]]
+id = "team drill"
+hash = "1846F30361D1B71A"
+rect = [0, 104, 40, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "TEAM", box = [2, 108, 34, 14], style = "banner" },
+]
+
+[[sheet]]
+id = "drill"
+hash = "CE16CD3FCC859D0C"
+rect = [48, 32, 40, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "DRILL", box = [50, 36, 34, 14], style = "banner" },
+]
+
+[[sheet]]
+id = "defense half"
+hash = "B5EEB11841A09AEF"
+rect = [0, 96, 56, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "DEFENSE", box = [3, 102, 46, 11], style = "button" },
+]
+
+[[sheet]]
+id = "offense half"
+hash = "B5EEB11841A09AEF"
+rect = [56, 96, 56, 24]
+palettes = ["menu_orange", "menu_indigo"]
+label = [
+    { text = "OFFENSE", box = [59, 102, 46, 11], style = "button" },
+]
+
+[[sheet]]
+id = "start drill"
+hash = "CE16CD3FCC859D0C"
+rect = [96, 32, 32, 32]
+palettes = ["menu_orange", "menu_indigo", "orange"]
+shape = [
+    { kind = "fill", box = [96, 32, 32, 32], tone = 15 },
+    { kind = "fill", box = [97, 33, 30, 30], tone = 14 },
+]
+label = [
+    { text = "START", box = [100, 43, 23, 10], style = "button" },
+]
+
+[[sheet]]
+id = "other drills"
+hash = "7F1D77A8FE0495F1"
+rect = [32, 72, 56, 32]
+palettes = ["orange", "menu_indigo", "menu_orange"]
+shape = [
+    { kind = "fill", box = [32, 72, 56, 32], tone = 15 },
+    { kind = "fill", box = [33, 73, 54, 30], tone = 14 },
+]
+label = [
+    { text = "OTHER\nDRILLS", box = [37, 78, 44, 19], style = "button" },
+]
+
+[[sheet]]
+id = "bat cursor"
+hash = "7F1D77A8FE0495F1"
+rect = [88, 72, 40, 12]
+palettes = ["orange"]
+shape = [
+    { kind = "fill", box = [88, 72, 40, 12], tone = 14 },
+    { kind = "fill", box = [88, 72, 38, 1], tone = 15 },
+    { kind = "fill", box = [127, 72, 1, 12], tone = 12 },
+    { kind = "fill", box = [126, 72, 1, 12], tone = 13 },
+]
+label = [
+    { text = "CURSOR", box = [91, 75, 32, 6], style = "small", ink = "cursor" },
+]
+
+[[sheet]]
+id = "lock on"
+hash = "7F1D77A8FE0495F1"
+rect = [0, 104, 80, 16]
+palettes = ["setting"]
+shape = [
+    { kind = "bevel", box = [0, 104, 80, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "LOCK-ON", box = [9, 107.5, 61, 8.5], style = "badge" },
+]
+
+[[sheet]]
+id = "bat cursor, player panel"
+hash = "7F4E200F1352146E"
+rect = [88, 48, 40, 12]
+palettes = ["orange"]
+shape = [
+    { kind = "fill", box = [88, 48, 40, 12], tone = 14 },
+    { kind = "fill", box = [88, 48, 38, 1], tone = 15 },
+    { kind = "fill", box = [127, 48, 1, 12], tone = 12 },
+    { kind = "fill", box = [126, 48, 1, 12], tone = 13 },
+]
+label = [
+    { text = "CURSOR", box = [91, 51, 32, 6], style = "small", ink = "cursor" },
+]
+
+[[sheet]]
+id = "run batted in caption"
+hash = "7F4E200F1352146E"
+rect = [40, 48, 32, 16]
+palettes = ["caption"]
+label = [
+    { text = "RBI", box = [43, 51, 25, 9], style = "hud" },
+]
+
+[[sheet]]
+id = "earned run average caption"
+hash = "7F4E200F1352146E"
+rect = [72, 48, 16, 16]
+palettes = ["caption"]
+label = [
+    { text = "ERA", box = [73, 51, 13.5, 9], style = "fine" },
+]
+
+[[sheet]]
+id = "run batted in heading"
+hash = "7F4E200F1352146E"
+rect = [80, 80, 32, 16]
+palettes = ["bench"]
+shape = [
+    { kind = "bevel", box = [80, 80, 32, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "RBI", box = [83, 83.5, 25, 8.5], style = "badge" },
+]
+
+[[sheet]]
+id = "throwing arm"
+hash = "7F4E200F1352146E"
+rect = [112, 80, 16, 16]
+palettes = ["bench"]
+shape = [
+    { kind = "bevel", box = [112, 80, 16, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "ARM", box = [113.5, 83.5, 12, 8.5], style = "fine" },
+]
+
+[[sheet]]
+id = "throwing arm, lineup"
+hash = "5E1D844949183D7A"
+rect = [8, 112, 16, 16]
+palettes = ["bench"]
+shape = [
+    { kind = "bevel", box = [8, 112, 16, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "ARM", box = [9.5, 115.5, 12, 8.5], style = "fine" },
+]
+
+[[sheet]]
+id = "sinker"
+hash = "39CC16A2A9DA0453"
+rect = [96, 40, 32, 16]
+palettes = ["caption"]
+label = [
+    { text = "SINKER", box = [97.5, 43.5, 29, 8], style = "small" },
+]
+
+[[sheet]]
+id = "fork"
+hash = "39CC16A2A9DA0453"
+rect = [96, 56, 32, 16]
+palettes = ["caption"]
+label = [
+    { text = "FORK", box = [97.5, 59.5, 29, 8], style = "small" },
+]
+
+[[sheet]]
+id = "fastball"
+hash = "39CC16A2A9DA0453"
+rect = [0, 112, 40, 16]
+palettes = ["caption"]
+label = [
+    { text = "FASTBALL", box = [1.5, 115.5, 36, 8], style = "small" },
+]
+
+[[sheet]]
+id = "curve"
+hash = "1846F30361D1B71A"
+rect = [40, 112, 32, 16]
+palettes = ["caption"]
+label = [
+    { text = "CURVE", box = [42.5, 115.5, 27, 8], style = "small" },
+]
+
+[[sheet]]
+id = "second player"
+hash = "1846F30361D1B71A"
+rect = [72, 112, 48, 16]
+palettes = ["caption"]
+label = [
+    { text = "2P CONTROL", box = [73.5, 115.5, 45, 8], style = "small" },
+]
+
+[[sheet]]
+id = "in order"
+hash = "77E658F1BDB8B1DA"
+rect = [56, 96, 56, 16]
+palettes = ["caption"]
+label = [
+    { text = "IN ORDER", box = [57.5, 100, 50, 8], style = "small" },
+]
+
+[[sheet]]
+id = "slider"
+hash = "77E658F1BDB8B1DA"
+rect = [56, 112, 40, 16]
+palettes = ["caption"]
+label = [
+    { text = "SLIDER", box = [57.5, 116, 36, 8], style = "small" },
+]
+
+[[sheet]]
+id = "shuuto"
+hash = "77E658F1BDB8B1DA"
+rect = [96, 112, 32, 16]
+palettes = ["caption"]
+label = [
+    { text = "SHUUTO", box = [97.5, 116, 29, 8], style = "small" },
+]
+
+[[sheet]]
+id = "any pitch"
+hash = "3061DDA3C2585571"
+rect = [48, 112, 40, 16]
+palettes = ["caption"]
+label = [
+    { text = "ANY", box = [50, 116, 35, 8], style = "small" },
+]
+
+[[sheet]]
+id = "average heading"
+hash = "3061DDA3C2585571"
+rect = [72, 64, 16, 16]
+palettes = ["bench"]
+shape = [
+    { kind = "bevel", box = [72, 64, 16, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "AVG", box = [73.5, 67.5, 12, 8.5], style = "fine" },
+]
+
+[[sheet]]
+id = "pitch type"
+hash = "C0D926A2A9951FBD"
+rect = [40, 118, 24, 10]
+palettes = ["caption"]
+label = [
+    { text = "TYPE", box = [41.5, 119.5, 19, 7], style = "small" },
+]
+
+# One cell starts both "average" and "runs batted in", so it stays blank.
+
+[[sheet]]
+id = "batting headings"
+hash = "118EA4CF0E0E4EEF"
+rect = [0, 16, 48, 16]
+palettes = ["bench"]
+shape = [
+    { kind = "bevel", box = [0, 16, 16, 16], tones = [15, 14, 13, 12], base = true },
+    { kind = "bevel", box = [16, 16, 32, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "BAT", box = [2, 19.5, 11, 8.5], style = "badge" },
+    { text = "AVG", box = [30, 19.5, 15, 8.5], style = "badge" },
+]
+
+[[sheet]]
+id = "batting headings, substitution"
+hash = "CF41D9B6E15AAEFC"
+rect = [0, 16, 48, 16]
+palettes = ["bench"]
+shape = [
+    { kind = "bevel", box = [0, 16, 16, 16], tones = [15, 14, 13, 12], base = true },
+    { kind = "bevel", box = [16, 16, 32, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "BAT", box = [2, 19.5, 11, 8.5], style = "badge" },
+    { text = "AVG", box = [30, 19.5, 15, 8.5], style = "badge" },
+]
+
+# ---- Options ----
+
+[[sheet]]
+id = "batting control"
+hash = "A5A4EE35361EE1F4"
+rect = [0, 0, 32, 16]
+palettes = ["setting"]
+shape = [
+    { kind = "bevel", box = [0, 0, 32, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "BAT", box = [3, 3.5, 25, 8.5], style = "badge", ink = "heading" },
+]
+
+[[sheet]]
+id = "pitching control"
+hash = "A5A4EE35361EE1F4"
+rect = [0, 16, 32, 16]
+palettes = ["setting"]
+shape = [
+    { kind = "bevel", box = [0, 16, 32, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "PITCH", box = [3, 19.5, 25, 8.5], style = "badge", ink = "heading" },
+]
+
+[[sheet]]
+id = "manager control"
+hash = "A5A4EE35361EE1F4"
+rect = [0, 32, 32, 16]
+palettes = ["setting"]
+shape = [
+    { kind = "bevel", box = [0, 32, 32, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "MANAGE", box = [3, 35.5, 25, 8.5], style = "badge", ink = "heading" },
+]
+
+[[sheet]]
+id = "bat cursor option"
+hash = "A5A4EE35361EE1F4"
+rect = [0, 48, 48, 16]
+palettes = ["setting"]
+shape = [
+    { kind = "bevel", box = [0, 48, 48, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "CURSOR", box = [3, 51.5, 41, 8.5], style = "badge", ink = "heading" },
+]
+
+# ---- match ----
+
+[[sheet]]
+id = "inning and score"
+hash = "8355720B02683CB2"
+rect = [0, 32, 128, 16]
+palettes = ["result", "caption"]
+label = [
+    { text = "TOP", box = [9, 35, 14, 10], style = "fine" },
+    { text = "BOT", box = [25, 35, 14, 10], style = "fine" },
+    { text = "P", box = [43.5, 35, 7, 10], style = "hud" },
+    { text = "K", box = [57.25, 35, 5.75, 10], style = "hud" },
+    { text = "L", box = [67.5, 35, 9, 10], style = "hud" },
+    { text = "S", box = [83.5, 35, 9, 10], style = "hud" },
+    { text = "YB", box = [98, 35, 12, 10], style = "hud" },
+    { text = "CL", box = [114, 35, 12, 10], style = "hud" },
+]
+
+[[sheet]]
+id = "team initials"
+hash = "8355720B02683CB2"
+rect = [96, 48, 32, 80]
+palettes = ["result", "caption"]
+label = [
+    { text = "D", box = [99.5, 51, 9, 10], style = "hud" },
+    { text = "PL", box = [114, 51, 12, 10], style = "hud" },
+    { text = "H", box = [99.5, 67, 9, 10], style = "hud" },
+    { text = "G", box = [115.5, 67, 9, 10], style = "hud" },
+    { text = "F", box = [99.5, 83, 9, 10], style = "hud" },
+    { text = "Bu", box = [114, 83, 12, 10], style = "hud" },
+    { text = "C", box = [99.5, 99, 9, 10], style = "hud" },
+    { text = "T", box = [115.5, 99, 9, 10], style = "hud" },
+    { text = "BW", box = [98, 115, 12, 10], style = "hud" },
+    { text = "M", box = [115.5, 115, 9, 10], style = "hud" },
+]
+
+[[sheet]]
+id = "positions, top"
+hash = "8355720B02683CB2"
+rect = [0, 48, 96, 16]
+palettes = ["result", "position"]
+shape = [
+    { kind = "fill", box = [0, 48, 16, 16], tone = 1 },
+    { kind = "fill", box = [1, 49, 14, 14], tone = 15 },
+    { kind = "fill", box = [16, 48, 16, 16], tone = 11 },
+    { kind = "fill", box = [17, 49, 14, 14], tone = 10 },
+    { kind = "fill", box = [32, 48, 16, 16], tone = 8 },
+    { kind = "fill", box = [33, 49, 14, 14], tone = 7 },
+    { kind = "fill", box = [48, 48, 16, 16], tone = 14 },
+    { kind = "fill", box = [49, 49, 14, 14], tone = 13 },
+    { kind = "fill", box = [64, 48, 16, 16], tone = 14 },
+    { kind = "fill", box = [65, 49, 14, 14], tone = 13 },
+    { kind = "fill", box = [80, 48, 16, 16], tone = 14 },
+    { kind = "fill", box = [81, 49, 14, 14], tone = 13 },
+]
+label = [
+    { text = "DH", box = [2.5, 51.5, 11, 9], style = "hud" },
+    { text = "P", box = [20.5, 51.5, 7, 9], style = "hud" },
+    { text = "C", box = [36.5, 51.5, 7, 9], style = "hud" },
+    { text = "1B", box = [50.5, 51.5, 11, 9], style = "hud" },
+    { text = "2B", box = [66.5, 51.5, 11, 9], style = "hud" },
+    { text = "3B", box = [82.5, 51.5, 11, 9], style = "hud" },
+]
+
+[[sheet]]
+id = "positions, bottom"
+hash = "8355720B02683CB2"
+rect = [0, 64, 80, 16]
+palettes = ["result", "position"]
+shape = [
+    { kind = "fill", box = [0, 64, 16, 16], tone = 14 },
+    { kind = "fill", box = [1, 65, 14, 14], tone = 13 },
+    { kind = "fill", box = [16, 64, 16, 16], tone = 5 },
+    { kind = "fill", box = [17, 65, 14, 14], tone = 4 },
+    { kind = "fill", box = [32, 64, 16, 16], tone = 5 },
+    { kind = "fill", box = [33, 65, 14, 14], tone = 4 },
+    { kind = "fill", box = [48, 64, 16, 16], tone = 5 },
+    { kind = "fill", box = [49, 65, 14, 14], tone = 4 },
+    { kind = "fill", box = [64, 64, 16, 16], tone = 1 },
+    { kind = "fill", box = [65, 65, 14, 14], tone = 15 },
+]
+label = [
+    { text = "SS", box = [2.5, 67.5, 11, 9], style = "hud" },
+    { text = "LF", box = [18.5, 67.5, 11, 9], style = "hud" },
+    { text = "CF", box = [34.5, 67.5, 11, 9], style = "hud" },
+    { text = "RF", box = [50.5, 67.5, 11, 9], style = "hud" },
+    { text = "PH", box = [66.5, 67.5, 11, 9], style = "hud" },
+]
+
+[[sheet]]
+id = "return hint"
+hash = "8355720B02683CB2"
+rect = [8, 80, 72, 16]
+palettes = ["caption"]
+label = [
+    { text = "START: BACK", box = [10, 83.5, 66, 8], style = "small" },
+]
+
+[[sheet]]
+id = "return hint, field"
+hash = "86B591C154276690"
+rect = [56, 64, 72, 16]
+palettes = ["caption"]
+label = [
+    { text = "START: BACK", box = [58, 67.5, 66, 8], style = "small" },
+]
+
+[[sheet]]
+id = "hits, batting practice"
+hash = "86B591C154276690"
+rect = [120, 16, 8, 16]
+palettes = ["caption"]
+label = [
+    { text = "H", box = [120.75, 19.5, 6.5, 8], style = "fine" },
+]
+
+[[sheet]]
+id = "home runs, batting practice"
+hash = "86B591C154276690"
+rect = [120, 32, 8, 16]
+palettes = ["caption"]
+label = [
+    { text = "HR", box = [120.75, 35.5, 6.5, 8], style = "fine" },
+]
+
+[[sheet]]
+id = "batted ball, left"
+hash = "86B591C154276690"
+rect = [0, 96, 48, 32]
+palettes = ["result", "orange"]
+shape = [
+    { kind = "badge", box = [0, 96, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [16, 96, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [32, 96, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 112, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [16, 112, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [32, 112, 16, 16], tones = [6, 5, 4, 3] },
+]
+label = [
+    { text = "CF", box = [2.5, 99.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "1B", box = [18.5, 99.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "2B", box = [34.5, 99.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "SS", box = [2.5, 115.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "RF", box = [18.5, 115.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "C", box = [36.5, 115.5, 7, 8.5], style = "hud", ink = "section" },
+]
+
+[[sheet]]
+id = "batted ball, right"
+hash = "86B591C154276690"
+rect = [96, 80, 32, 48]
+palettes = ["result", "orange"]
+shape = [
+    { kind = "badge", box = [96, 80, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [96, 96, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [112, 96, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [96, 112, 16, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [112, 112, 16, 16], tones = [6, 5, 4, 3] },
+]
+label = [
+    { text = "FOUL", box = [99.5, 83.5, 25, 8.5], style = "hud", ink = "section" },
+    { text = "3B", box = [98.5, 99.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "P", box = [116.5, 99.5, 7, 8.5], style = "hud", ink = "section" },
+    { text = "LF", box = [98.5, 115.5, 11, 8.5], style = "hud", ink = "section" },
+    { text = "LD", box = [114.5, 115.5, 11, 8.5], style = "hud", ink = "section" },
+]
+
+[[sheet]]
+id = "play results"
+hash = "F7607C407ABCADAC"
+rect = [0, 0, 64, 128]
+palettes = ["result"]
+shape = [
+    { kind = "badge", box = [0, 0, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 16, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 32, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 48, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 64, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 80, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 96, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [0, 112, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [32, 0, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [32, 16, 32, 16], tones = [10, 9, 8, 7] },
+    { kind = "badge", box = [32, 32, 32, 16], tones = [10, 9, 8, 7] },
+    { kind = "badge", box = [32, 48, 32, 16], tones = [10, 9, 8, 7] },
+    { kind = "badge", box = [32, 64, 32, 16], tones = [10, 9, 8, 7] },
+    { kind = "badge", box = [32, 80, 32, 16], tones = [14, 13, 12, 11] },
+    { kind = "badge", box = [32, 96, 32, 16], tones = [14, 13, 12, 11] },
+    { kind = "badge", box = [32, 112, 32, 16], tones = [10, 9, 8, 7] },
+]
+label = [
+    { text = "HIT", box = [3.5, 3.5, 25, 8], style = "hud" },
+    { text = "DOUBLE", box = [3.5, 19.5, 25, 8], style = "hud" },
+    { text = "TRIPLE", box = [3.5, 35.5, 25, 8], style = "hud" },
+    { text = "HOMER", box = [3.5, 51.5, 25, 8], style = "hud" },
+    { text = "WALK/HP", box = [3.5, 67.5, 25, 8], style = "hud" },
+    { text = "REACH K", box = [3.5, 83.5, 25, 8], style = "hud" },
+    { text = "SAC", box = [3.5, 99.5, 25, 8], style = "hud" },
+    { text = "SAC FLY", box = [3.5, 115.5, 25, 8], style = "hud" },
+    { text = "ERROR", box = [35.5, 3.5, 25, 8], style = "hud" },
+    { text = "OUT", box = [35.5, 19.5, 25, 8], style = "hud" },
+    { text = "DP", box = [35.5, 35.5, 25, 8], style = "hud" },
+    { text = "TP", box = [35.5, 51.5, 25, 8], style = "hud" },
+    { text = "K", box = [35.5, 67.5, 25, 8], style = "hud" },
+    { text = "POWER", box = [35.5, 83.5, 25, 8], style = "hud" },
+    { text = "IN", box = [35.5, 99.5, 25, 8], style = "hud" },
+    { text = "RIGHT", box = [35.5, 115.5, 25, 8], style = "hud" },
+]
+
+[[sheet]]
+id = "outfield shifts"
+hash = "F7607C407ABCADAC"
+rect = [64, 112, 64, 16]
+palettes = ["result"]
+shape = [
+    { kind = "badge", box = [64, 112, 32, 16], tones = [6, 5, 4, 3] },
+    { kind = "badge", box = [96, 112, 32, 16], tones = [10, 9, 8, 7] },
+]
+label = [
+    { text = "DEEP", box = [67.5, 115.5, 25, 8], style = "hud" },
+    { text = "LEFT", box = [99.5, 115.5, 25, 8], style = "hud" },
+]
+
+[[sheet]]
+id = "average, perfect or none"
+hash = "54C39BECD57B4A6E"
+rect = [72, 64, 16, 16]
+palettes = ["caption"]
+label = [
+    { text = "AVG", box = [73, 67, 11.75, 9], style = "fine" },
+]
+
+# ---- records ----
+
+[[sheet]]
+id = "replayed game"
+hash = "C0D926A2A9951FBD"
+rect = [0, 56, 48, 16]
+palettes = ["series"]
+shape = [
+    { kind = "bevel", box = [0, 56, 48, 16], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "REPLAY", box = [3, 59.5, 40, 8.5], style = "badge" },
+]
+
+[[sheet]]
+id = "won and lost"
+hash = "77825B201445C883"
+rect = [0, 112, 32, 16]
+palettes = ["caption"]
+label = [
+    { text = "W", box = [2, 115.5, 11, 8.5], style = "hud" },
+    { text = "L", box = [18, 115.5, 10, 8.5], style = "hud" },
+]
+
+# ---- memory card ----
+# "Now loading" and "now saving" share their right half.
+
+[[sheet]]
+id = "loading and saving"
+hash = "BBD0564CE36176ED"
+rect = [0, 32, 128, 64]
+palettes = ["orange"]
+shape = [
+    { kind = "bevel", box = [0, 32, 128, 32], tones = [15, 14, 13, 12], base = true },
+    { kind = "bevel", box = [0, 64, 128, 32], tones = [15, 14, 13, 12], base = true },
+]
+label = [
+    { text = "LOAD", box = [5, 38, 54, 18], style = "banner" },
+    { text = "DATA", box = [68, 38, 54, 18], style = "banner" },
+    { text = "SAVE", box = [5, 70, 54, 18], style = "banner" },
+    { text = "ERROR", box = [66, 70, 57, 18], style = "banner" },
+]
+
+[[sheet]]
+id = "card problem"
+hash = "BBD0564CE36176ED"
+rect = [0, 96, 128, 16]
+palettes = ["caption"]
+label = [
+    { text = "CARD ERROR", box = [3, 99.5, 60, 8.5], style = "small" },
+]
+
+[[sheet]]
+id = "press square"
+hash = "BBD0564CE36176ED"
+rect = [20, 112, 108, 16]
+palettes = ["caption"]
+label = [
+    { text = "TO CONTINUE", box = [23, 115.5, 66, 8.5], style = "small" },
+]
+
+# ---- controller diagrams ----
+
+[[sheet]]
+id = "batting controls"
+hash = "1A0D9F961BDF92AF"
+rect = [48, 0, 32, 16]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [49, 0, 30, 16], tone = 11 },
+    { kind = "fill", box = [50, 1, 28, 14], tone = 8 },
+]
+label = [
+    { text = "BATTING", box = [52, 4, 24, 8], style = "small", ink = "section" },
+]
+
+[[sheet]]
+id = "fielding controls"
+hash = "1A0D9F961BDF92AF"
+rect = [96, 48, 32, 16]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [96, 48, 32, 15], tone = 11 },
+    { kind = "fill", box = [97, 49, 30, 13], tone = 8 },
+]
+label = [
+    { text = "FIELDING", box = [99.5, 51.5, 25, 8], style = "small", ink = "section" },
+]
+
+[[sheet]]
+id = "power swing"
+hash = "1A0D9F961BDF92AF"
+rect = [80, 0, 24, 15]
+palettes = ["controller"]
+label = [
+    { text = "PWR", box = [81, 2.5, 14, 7], style = "small" },
+]
+
+[[sheet]]
+id = "advance"
+hash = "1A0D9F961BDF92AF"
+rect = [104, 0, 20, 14]
+palettes = ["controller"]
+label = [
+    { text = "GO", box = [107, 2.5, 13, 7], style = "small" },
+]
+
+[[sheet]]
+id = "go back"
+hash = "1A0D9F961BDF92AF"
+rect = [104, 15, 20, 12]
+palettes = ["controller"]
+label = [
+    { text = "BACK", box = [105.5, 17.5, 17, 7], style = "small" },
+]
+
+[[sheet]]
+id = "tap"
+hash = "1A0D9F961BDF92AF"
+rect = [28, 24, 20, 13]
+palettes = ["controller"]
+label = [
+    { text = "TAP", box = [32, 28, 13, 7], style = "small" },
+]
+
+[[sheet]]
+id = "sprint"
+hash = "1A0D9F961BDF92AF"
+rect = [64, 15, 40, 14]
+palettes = ["controller"]
+label = [
+    { text = "/ SPRINT", box = [65, 19, 37, 7], style = "small" },
+]
+
+[[sheet]]
+id = "bunt"
+hash = "1A0D9F961BDF92AF"
+rect = [96, 39, 24, 9]
+palettes = ["controller"]
+label = [
+    { text = "BUNT", box = [97.5, 41, 20, 5.5], style = "small" },
+]
+
+[[sheet]]
+id = "signs"
+hash = "1A0D9F961BDF92AF"
+rect = [40, 75, 24, 13]
+palettes = ["controller"]
+label = [
+    { text = "SHIFT", box = [41.5, 78, 20, 7], style = "small" },
+]
+
+[[sheet]]
+id = "shift left"
+hash = "1A0D9F961BDF92AF"
+rect = [80, 70, 16, 12]
+palettes = ["controller"]
+label = [
+    { text = "LEFT", box = [81, 73, 14, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "shift right"
+hash = "1A0D9F961BDF92AF"
+rect = [112, 70, 16, 12]
+palettes = ["controller"]
+label = [
+    { text = "RIGHT", box = [113, 73, 14, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "play deep"
+hash = "1A0D9F961BDF92AF"
+rect = [80, 82, 16, 12]
+palettes = ["controller"]
+label = [
+    { text = "DEEP", box = [81, 84, 14, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "play in"
+hash = "1A0D9F961BDF92AF"
+rect = [112, 82, 16, 12]
+palettes = ["controller"]
+label = [
+    { text = "IN", box = [115, 84, 10, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "swing"
+hash = "1A0D9F961BDF92AF"
+rect = [4, 92, 32, 12]
+palettes = ["controller"]
+label = [
+    { text = "SWING", box = [5.5, 95, 26, 7], style = "small" },
+]
+
+[[sheet]]
+id = "move fielder"
+hash = "1A0D9F961BDF92AF"
+rect = [4, 105, 48, 12]
+palettes = ["controller"]
+label = [
+    { text = "MOVE FIELDER", box = [5.5, 107.5, 44, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "pitch and course"
+hash = "1A0D9F961BDF92AF"
+rect = [4, 117, 48, 11]
+palettes = ["controller"]
+label = [
+    { text = "PITCH / AIM", box = [5.5, 119, 44, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "pickoff"
+hash = "1A0D9F961BDF92AF"
+rect = [60, 98, 28, 12]
+palettes = ["controller"]
+label = [
+    { text = "PICKOFF", box = [62, 101, 24, 7], style = "small" },
+]
+
+[[sheet]]
+id = "throw"
+hash = "1A0D9F961BDF92AF"
+rect = [60, 110, 24, 10]
+palettes = ["controller"]
+label = [
+    { text = "THROW", box = [63, 111.5, 18, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "pitch"
+hash = "1A0D9F961BDF92AF"
+rect = [104, 96, 24, 11]
+palettes = ["controller"]
+label = [
+    { text = "PITCH", box = [106, 98, 19, 7], style = "small" },
+]
+
+[[sheet]]
+id = "pickoff, B"
+hash = "1846F30361D1B71A"
+rect = [80, 0, 28, 13]
+palettes = ["controller"]
+label = [
+    { text = "PICKOFF", box = [82, 3, 24, 7], style = "small" },
+]
+
+[[sheet]]
+id = "throw, B"
+hash = "1846F30361D1B71A"
+rect = [80, 14, 24, 10]
+palettes = ["controller"]
+label = [
+    { text = "THROW", box = [82, 15.5, 19, 6.5], style = "small" },
+]
+
+[[sheet]]
+id = "pickoff, buttons"
+hash = "1846F30361D1B71A"
+rect = [40, 40, 28, 13]
+palettes = ["controller"]
+label = [
+    { text = "PICKOFF", box = [42, 43, 24, 7], style = "small" },
+]
+
+[[sheet]]
+id = "throw, buttons"
+hash = "1846F30361D1B71A"
+rect = [40, 53, 24, 11]
+palettes = ["controller"]
+label = [
+    { text = "THROW", box = [42, 55, 19, 7], style = "small" },
+]
+
+[[sheet]]
+id = "pitch, buttons"
+hash = "1846F30361D1B71A"
+rect = [80, 53, 24, 11]
+palettes = ["controller"]
+label = [
+    { text = "PITCH", box = [82, 55, 19, 7], style = "small" },
+]
+
+[[sheet]]
+id = "relay"
+hash = "1846F30361D1B71A"
+rect = [4, 1, 32, 12]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [4, 1, 32, 12], tone = 3 },
+]
+label = [
+    { text = "RELAY", box = [6, 3.5, 27, 7], style = "small", ink = "relay" },
+]
+
+[[sheet]]
+id = "relay, strip"
+hash = "1846F30361D1B71A"
+rect = [40, 25, 36, 9]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [40, 25, 36, 9], tone = 3 },
+]
+label = [
+    { text = "RELAY", box = [43, 26.5, 27, 6], style = "small", ink = "relay" },
+]
+
+[[sheet]]
+id = "base"
+hash = "1A0D9F961BDF92AF"
+rect = [0, 40, 12, 12]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [1, 45, 11, 7], tone = 13 },
+    { kind = "fill", box = [2, 46, 10, 6], tone = 12 },
+]
+label = [
+    { text = "BASE", box = [1.5, 42.5, 9, 6], style = "small", ink = "section" },
+]
+
+[[sheet]]
+id = "base, B"
+hash = "1846F30361D1B71A"
+rect = [0, 64, 12, 12]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [1, 69, 11, 7], tone = 13 },
+    { kind = "fill", box = [2, 70, 10, 6], tone = 12 },
+]
+label = [
+    { text = "BASE", box = [1.5, 66.5, 9, 6], style = "small", ink = "section" },
+]
+
+# ---- other ----
+
+[[sheet]]
+id = "cancel"
+hash = "CE16CD3FCC859D0C"
+rect = [24, 36, 20, 12]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [24, 36, 20, 12], tone = 1 },
+]
+label = [
+    { text = "CANCEL", box = [25, 38, 18, 6], style = "small", ink = "cancel" },
+]
+
+[[sheet]]
+id = "decide"
+hash = "CE16CD3FCC859D0C"
+rect = [24, 50, 20, 10]
+palettes = ["controller"]
+shape = [
+    { kind = "fill", box = [24, 50, 20, 10], tone = 1 },
+]
+label = [
+    { text = "OK", box = [28, 52, 12, 6], style = "small", ink = "decide" },
+]

@@ -29,8 +29,8 @@ python tools/build.py "kaimakuban/disc/Jikkyou Powerful Pro Yakyuu '95 - Kaimaku
 ```
 
 The result is `kaimakuban/build/release/PowerPro95Kaimakuban.exe`. It uses the same English
-package; its player names are in `translations/pp95k_players_en.toml`, and the art it
-redrew is still in Japanese.
+package. Its own player names and artwork layout are in
+`translations/pp95k_players_en.toml` and `translations/pp95k_graphics_en.toml`.
 
 To pack the release build into a portable zip in `build/dist`:
 
