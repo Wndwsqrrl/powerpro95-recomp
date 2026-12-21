@@ -39,15 +39,28 @@
 
 #define PP95_PLUGIN_ID "slps-00016.english"
 
-/* Game addresses (POWERFUL.EXE). */
+/* Game addresses (POWERFUL.EXE). The Kaimakuban build (SLPS-00067) defines
+ * PP95_KAIMAKUBAN: its drawer is elsewhere, with a smaller stack frame, and its
+ * player records are 32 bytes with the codes at +0x18. */
+#ifdef PP95_KAIMAKUBAN
+#define NAME_DRAW        0x80089800u
+#define MATCH_ROSTERS    0x800F8078u
+#define TEAM_ROSTERS     0x800BCF48u
+#define LOAD_IMAGE       0x80092EF0u
+#define DRAW_SYNC        0x80092E70u
+#define RECORD_SIZE      32u
+#define RECORD_CODES     0x18u
+#define DRAW_GUARD       0x27BDFFA8u, 0xAFBF0054u
+#else
 #define NAME_DRAW        0x80078DC0u
 #define MATCH_ROSTERS    0x800E92F4u
 #define TEAM_ROSTERS     0x800B3DA0u
 #define LOAD_IMAGE       0x800854A0u
 #define DRAW_SYNC        0x800853DCu
-
 #define RECORD_SIZE      28u
 #define RECORD_CODES     0x16u
+#define DRAW_GUARD       0x27BDFFA0u, 0xAFBF005Cu
+#endif
 #define SHEET_X          896u     /* halfwords */
 #define SHEET_W          96u      /* three 32-halfword columns of cells */
 #define SHEET_H          256u
@@ -258,8 +271,8 @@ static int cmd_status(const char* args, char* reply, int cap)
     return 0;
 }
 
-/* Prologue of the drawer (addiu sp,-0x60; sw ra,0x5c(sp)). */
-static const uint32_t k_draw_guard[2] = { 0x27BDFFA0u, 0xAFBF005Cu };
+/* Prologue of the drawer (addiu sp,-0x60; sw ra,0x5c(sp) in SLPS-00016). */
+static const uint32_t k_draw_guard[2] = { DRAW_GUARD };
 
 PSX_MOD_CONSTRUCTOR(pp95_register_english_names)
 {

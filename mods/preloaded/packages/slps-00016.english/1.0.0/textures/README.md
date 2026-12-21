@@ -7,5 +7,6 @@ English replacement artwork for the "English Graphics" feature, in DuckStation t
 - match/: the match HUD labels, umpire calls, pitch names, play results and the team names of the pre-game scene.
 - substitutions/: the in-match time-out screens (pitching, fielding, pinch hitter and pinch runner).
 - frontend/: Sound Select, the Versus options, the pennant screens (settings, schedule, standings, rankings, player stats) and the pitcher and player lineup screens, and Scenario mode (info panel, cleared stamp and result screens).
+- kaimakuban/: copies of the English art under the names *'95 Kaimakuban* (SLPS-00067) gives the same pictures.
 
 The panels are made from the dumps with tools/make_panel_art.py; menus/, match/, substitutions/ and frontend/ are drawn from translations/pp95_graphics_en.toml with its --sheets mode (font: Arial Black, rendered only).

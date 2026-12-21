@@ -30,7 +30,20 @@
 
 #define PP95_PLUGIN_ID "slps-00016.english"
 
-/* Game addresses (POWERFUL.EXE). */
+/* Game addresses (POWERFUL.EXE). The Kaimakuban build (SLPS-00067) defines
+ * PP95_KAIMAKUBAN: its POWERFUL.EXE has the same renderers at other places. */
+#ifdef PP95_KAIMAKUBAN
+#define SLOT_RENDER      0x80054724u
+#define SLOT_RECTS       0x800CDDC8u
+#define SLOT_BUFFERS     0x801045C8u
+#define SLOT_WIDTHS      0x801307B9u
+#define DIRECT_RENDER    0x80085B04u
+#define DIRECT_BUFFER    0x80190000u
+#define DRAW_OFFSET_X    0x800CC718u
+#define DRAW_OFFSET_Y    0x800CC720u
+#define LOAD_IMAGE       0x80092EF0u
+#define DRAW_SYNC        0x80092E70u
+#else
 #define SLOT_RENDER      0x8004AFF4u
 #define SLOT_RECTS       0x800BF204u
 #define SLOT_BUFFERS     0x800F57B4u
@@ -41,6 +54,7 @@
 #define DRAW_OFFSET_Y    0x800BE26Cu
 #define LOAD_IMAGE       0x800854A0u
 #define DRAW_SYNC        0x800853DCu
+#endif
 
 #define SLOT_STRIDE      80u      /* bytes per 4bpp row (160 pixels) */
 #define SLOT_BYTES       0x500u

@@ -28,7 +28,9 @@ disc in `kaimakuban/disc/` and build it with:
 python tools/build.py "kaimakuban/disc/Jikkyou Powerful Pro Yakyuu '95 - Kaimakuban (Japan).cue" --title kaimakuban --mode release
 ```
 
-The result is `kaimakuban/build/release/PowerPro95Kaimakuban.exe`. It is in Japanese for now.
+The result is `kaimakuban/build/release/PowerPro95Kaimakuban.exe`. It uses the same English
+package; its player names are in `translations/pp95k_players_en.toml`, and the art it
+redrew is still in Japanese.
 
 To pack the release build into a portable zip in `build/dist`:
 

@@ -2,9 +2,15 @@
 name = "Jikkyou Powerful Pro Yakyuu '95 Kaimakuban"
 executable = "PowerPro95Kaimakuban"
 icon = "../assets/psxrecomp.ico"
+# The English package and its artwork are shared with SLPS-00016.
+preloaded_mods = "../mods/preloaded"
+diagnostics_id = "slps-00016.diagnostics"
 
 [build]
 # Use the bundled open-source BIOS only; no retail BIOS dump is needed.
 bios_stems = ["OpenBIOS"]
 # Link the natively compiled POWERFUL.EXE (aot/overlays.json static_output).
 static_overlays = true
+# English text renderer overrides (translations/pp95_en.toml) and player names
+# (translations/pp95k_players_en.toml), built from ../src at this game's addresses.
+hook_sources = ["src/pp95k_text.c", "src/pp95k_names.c"]

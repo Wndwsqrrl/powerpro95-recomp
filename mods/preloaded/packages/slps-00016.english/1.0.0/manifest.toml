@@ -8,6 +8,9 @@ save_compatibility = "shared"
 [[target]]
 game_id = "SLPS-00016"
 
+[[target]]
+game_id = "SLPS-00067"
+
 [[feature]]
 id = "text"
 name = "English Text"
